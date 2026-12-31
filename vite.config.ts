@@ -74,9 +74,10 @@ export default defineConfig({
     seo(),
   ],
   resolve: {
-    // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。
+    // 各部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。
     alias: {
       '@logic': fileURLToPath(new URL('./src/logic', import.meta.url)),
+      '@agent': fileURLToPath(new URL('./src/agent', import.meta.url)),
       '@render': fileURLToPath(new URL('./src/render', import.meta.url)),
       '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),
       '@platform': fileURLToPath(new URL('./src/platform', import.meta.url)),
@@ -118,6 +119,7 @@ export default defineConfig({
         'src/**/*.test.{ts,tsx}',
         'src/logic/testing/**',
         'src/ui/testing/**',
+        'src/agent/testing/**',
         // 下面这些文件只声明类型，没有可以执行的代码。
         'src/**/*.d.ts',
         'src/logic/Bundlable.ts',

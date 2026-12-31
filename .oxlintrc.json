@@ -120,6 +120,17 @@
             "patterns": [
               {
                 "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
+              {
+                "group": [
                   "@render",
                   "@render/**",
                   "**/../**/render",
@@ -169,6 +180,17 @@
             "patterns": [
               {
                 "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
+              {
+                "group": [
                   "@render",
                   "@render/**",
                   "**/../**/render",
@@ -202,6 +224,17 @@
           {
             "patterns": [
               {
+                "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
+              {
                 "group": ["**/webgl2", "**/webgl2/**"],
                 "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
               },
@@ -232,6 +265,17 @@
           "error",
           {
             "patterns": [
+              {
+                "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
               {
                 "group": ["**/webgl2", "**/webgl2/**"],
                 "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
@@ -334,6 +378,17 @@
             "patterns": [
               {
                 "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
+              {
+                "group": [
                   "@logic",
                   "@logic/**",
                   "**/../**/logic",
@@ -390,6 +445,17 @@
             "patterns": [
               {
                 "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
+              {
+                "group": [
                   "@logic",
                   "@logic/**",
                   "**/../**/logic",
@@ -438,12 +504,141 @@
       }
     },
     {
+      "files": ["src/agent/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          { "name": "window", "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。" },
+          { "name": "document", "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。" },
+          { "name": "setTimeout", "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。" },
+          { "name": "setInterval", "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。" },
+          {
+            "name": "requestAnimationFrame",
+            "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。"
+          },
+          { "name": "localStorage", "message": "src/agent/ 不用页面和计时器的接口，经 Port 要。" }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "src/agent/ 不能 import 界面：需要界面做的事写进 Port。"
+              },
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "src/agent/ 不能 import 画面。"
+              },
+              {
+                "group": [
+                  "@platform",
+                  "@platform/**",
+                  "**/../**/platform",
+                  "**/../**/platform/**",
+                  "**/src/platform",
+                  "**/src/platform/**"
+                ],
+                "message": "src/agent/ 不能 import 平台服务：需要的能力写进 Port。"
+              },
+              {
+                "group": ["**/testing", "**/testing/**"],
+                "message": "testing/ 目录只给测试用：测试以外的文件不能 import 它。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/agent/**/*.test.ts", "src/agent/testing/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "src/agent/ 不能 import 界面：需要界面做的事写进 Port。"
+              },
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "src/agent/ 不能 import 画面。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/wiki/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["src/shared/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
           {
             "patterns": [
+              {
+                "group": [
+                  "@agent",
+                  "@agent/**",
+                  "**/../**/agent",
+                  "**/../**/agent/**",
+                  "**/src/agent",
+                  "**/src/agent/**"
+                ],
+                "message": "只有界面（src/ui/）和命令行（scripts/play/）能 import src/agent/。"
+              },
               {
                 "group": [
                   "@logic",

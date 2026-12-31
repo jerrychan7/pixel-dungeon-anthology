@@ -88,6 +88,9 @@ flowchart LR
   U --> L[游戏逻辑]
   U --> S[平台服务]
   U --> C[(内容数据)]
+  U --> A[src/agent]
+  A --> L
+  A --> C
   R --> L
   R --> S
   R --> C
@@ -124,6 +127,7 @@ flowchart LR
 | 目录 | 放哪一部分 | 对应原版的包 | 只允许 import |
 | --- | --- | --- | --- |
 | `src/logic/` | 游戏逻辑 | actors 及其子包、items 及其子包、levels 及其子包、plants、mechanics，和上面点名的根包里的类 | `src/content/`、`src/shared/` |
+| `src/agent/` | 不算一部分，见[下面](#srcagent让-ai-读局面和下命令) | 没有对应 | `src/logic/`、`src/content/`、`src/shared/` |
 | `src/render/` | 游戏画面（画布） | sprites、effects 及其子包，scenes 里的 GameScene 和 CellSelector，DungeonTilemap、FogOfWar | `src/logic/`、`src/platform/`、`src/content/`、`src/shared/` |
 | `src/ui/` | 界面（HTML 与 CSS） | scenes（除 GameScene、CellSelector）、ui、windows、Chrome | 全部都可以 |
 | `src/platform/` | 平台服务 | PixelDungeon、Preferences 里用安卓接口的部分；引擎的 input、noosa.audio、Game 和 utils 里的几个类 | 只 `src/shared/` |
@@ -133,10 +137,18 @@ flowchart LR
 
 - 测试文件挨着被测的代码放，文件名以 `.test.ts` 结尾，和现在的做法一样。
 - 逻辑的测试文件和 `src/logic/testing/` 还可以 import `src/platform/`。`src/logic/testing/` 放测试共用的代码，只有测试文件和它自己可以 import 它。
-- `scripts/` 放检查工具和打包插件。
+- `scripts/` 放检查工具和打包插件；`scripts/play/` 是在命令行里玩游戏的工具。
 - `src/wiki/` 只有 `scripts/` 里生成 wiki 和 wiki 链接表的代码（`scripts/wiki.plugin.ts`、`scripts/wiki-links.plugin.ts` 和 `scripts/wiki/`）可以 import，别的部分不 import 它。它的浏览器脚本（`src/wiki/layout/client.ts`）打进产物时不许带 `src/logic/`、`src/render/`、`src/content/` 下的模块、wiki 页面的组件和 `node_modules/` 里的包，打包会检查。见[内置 wiki](wiki.md)。
 - `src/ui/` 各目录的 `i18n/` 里只有文字，讲界面的几页要和游戏用同一套按钮和窗口的名字，所以可以 import。样式表当文本读，只取有名字的变量，不算 import。
 - 启动入口（原来的 `src/app/`）并进 `src/ui/`：把界面挂到网页上的代码算界面的一部分。
+
+## src/agent/：让 AI 读局面和下命令
+
+`src/agent/` 不是上面五个部分之一，不对应原版的任何代码。它做的事是：收一条短命令，替玩家一步步操作到出现意外为止，返回发生了什么，并把结果写成文字。浏览器里的页面函数和命令行都用它。
+
+- 可以 import：游戏逻辑、内容数据、公共小工具。不 import 画面、界面、平台服务，也不用 `window`、`document` 和计时器；需要外面做的事（推进一帧、回答问题、存档、看时间）写在它自己声明的 `Port` 接口里，由使用它的一方实现。读地图只经 `GameQueries.known()`，给 AI 什么信息只在那一处决定。
+- 被谁 import：界面和 `scripts/play/`。游戏逻辑、画面、平台服务、内容数据、公共小工具、`src/wiki/` 都不 import 它。
+- `src/agent/testing/` 只给测试用。它和 `src/agent/` 的测试文件可以 import `src/logic/testing/` 和 `src/platform/`。`scripts/play/` 可以 import `src/logic/testing/`。
 
 ## 本文不写的事
 
