@@ -38,6 +38,7 @@
     "i18n-match": "node scripts/i18n-match.ts",
     "fonts": "node scripts/build-fonts.ts",
     "wiki": "node src/wiki/core/cli.ts",
+    "play": "node scripts/play/main.ts",
     "wiki:compare": "node scripts/wiki/compare.ts"
   },
   "dependencies": {

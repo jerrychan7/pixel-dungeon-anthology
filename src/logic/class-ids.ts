@@ -79,3 +79,8 @@ export function idOfClass(c: unknown): string {
 export function classOfId(id: string): AnyClass | null {
   return filledTable().classes.get(id) ?? null;
 }
+
+// 表里全部的现行编号，不含旧编号。布置场面的命令按名字找类时用。
+export function classIds(): readonly string[] {
+  return [...filledTable().ids.values()];
+}
