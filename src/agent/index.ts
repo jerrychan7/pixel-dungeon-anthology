@@ -15,6 +15,7 @@ import { look, snapshot } from './look';
 import { Memory } from './memory';
 import { menuView } from './menu';
 import { explain, openRefusals, PAUSED_OUTSIDE } from './messages';
+import { isOpening, open, type Opening } from './opening';
 import { parseActArgs, parseCommand, parseLookArgs, type Command } from './parse';
 import { closeNotices } from './run-steps';
 import { readable } from './situation';
@@ -112,6 +113,27 @@ const validOptions = (options: unknown): boolean =>
 
 const UNCHANGED = { items: false, places: false, exits: false };
 const EMPTY = { stop: null, steps: 0, turns: 0, hpChange: 0, log: [] };
+const NO_ACTION = { warnings: [], steps: 0, turns: 0, hpChange: 0 };
+const OPENED = { outcome: 'done', steps: 0 };
+
+/** 开局以后接着执行的命令，下标和每条的结果要把开局那一条算进去 */
+function afterOpening(rest: Outcome): Outcome {
+  const { stop, invalid, message } = rest;
+  if (invalid !== undefined) {
+    return {
+      ...rest,
+      invalid: undefined,
+      stop: { reason: 'invalid', command: 1 },
+      message: message ?? invalid,
+      results: [OPENED, { outcome: 'invalid', steps: 0 }],
+    };
+  }
+  return {
+    ...rest,
+    stop: stop === null ? null : { ...stop, command: stop.command + 1 },
+    results: [OPENED, ...rest.results],
+  };
+}
 
 class Session implements Agent {
   private readonly port: Port;
@@ -352,8 +374,8 @@ class Session implements Agent {
     }
     this.seen = this.signature();
     const map =
-      // 换层时附地图
-      outcome.stop?.reason === 'level' && inside
+      // 换层和进了新的一局都附地图
+      (outcome.stop?.reason === 'level' || isOpening(commands[0])) && inside
         ? look(this.memory, this.question(), { view: 'map', map: { range: 1 } })
         : null;
     return {
@@ -398,8 +420,57 @@ class Session implements Agent {
   }
 
   private async perform(commands: readonly Command[], signal?: AbortSignal): Promise<Outcome> {
-    closeNotices(this.context);
-    return execute(this.context, commands, signal);
+    const [first, ...rest] = commands;
+    if (!isOpening(first)) {
+      closeNotices(this.context);
+      return execute(this.context, commands, signal);
+    }
+    const failed = await this.enter(first, signal);
+    if (failed !== null) {
+      return failed;
+    }
+    return rest.length === 0
+      ? { ...NO_ACTION, stop: null, results: [OPENED] }
+      : afterOpening(await execute(this.context, rest, signal));
+  }
+
+  /** 开新局或读档。进了能操作的新局返回 null */
+  private async enter(command: Opening, signal?: AbortSignal): Promise<Outcome | null> {
+    const refused = (message: string): Outcome => ({
+      ...NO_ACTION,
+      stop: null,
+      invalid: message,
+      results: [],
+    });
+    if (this.screen() === 'dungeon') {
+      closeNotices(this.context);
+      // 离开地牢会丢掉问题；复活提问时离开就是放弃复活
+      if (this.question() !== null) {
+        return refused(openRefusals.question);
+      }
+      if (this.port.frozen()) {
+        return refused('the game is busy, try again');
+      }
+    }
+    const opened = await open(
+      this.context,
+      command,
+      () => {
+        this.sync();
+      },
+      signal,
+    );
+    if (opened.kind === 'ready') {
+      return null;
+    }
+    if (opened.kind === 'invalid') {
+      return refused(opened.message);
+    }
+    return {
+      ...NO_ACTION,
+      stop: { reason: opened.reason, command: 0 },
+      results: [{ outcome: opened.reason, steps: 0 }],
+    };
   }
 
   /**
@@ -492,8 +563,8 @@ class Session implements Agent {
     if ('status' in commands) {
       return commands;
     }
-    if (this.screen() !== 'dungeon') {
-      return this.reject('invalid', 'not in a game');
+    if (this.screen() !== 'dungeon' && !isOpening(commands[0])) {
+      return this.reject('invalid', 'not in a game: use new or continue');
     }
     return signal?.aborted === true ? this.stopped('aborted') : commands;
   }
@@ -505,9 +576,8 @@ class Session implements Agent {
       if (!command.ok) {
         return this.reject('invalid', `"${text}": ${command.message}`);
       }
-      const { verb } = command.value;
-      if (verb === 'new' || verb === 'continue') {
-        return this.reject('invalid', `"${text}": ${verb} is not supported`);
+      if (commands.length > 0 && isOpening(command.value)) {
+        return this.reject('invalid', `"${text}": new and continue must be the first command`);
       }
       commands.push(command.value);
     }

@@ -307,7 +307,7 @@ class Run extends RunSteps {
         return searchWalls(this, command);
       case 'new':
       case 'continue':
-        return invalid('new and continue are not supported');
+        return invalid('new and continue must be the first command');
     }
   }
 }
