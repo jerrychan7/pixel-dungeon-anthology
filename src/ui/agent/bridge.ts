@@ -16,6 +16,7 @@ import { createPageApi, installPageApi, type Interrupt } from './page-api';
 import { type Background, type BrowserPort, createBrowserPort, watchHuman } from './port';
 import type * as Runtime from './runtime';
 import { disposeSandbox } from './sandbox-handle';
+import { setToolHost } from './webmcp';
 
 export interface DungeonAgentGame {
   /** guardedLogic 包过的 GameInput */
@@ -534,7 +535,12 @@ function install(host: Host): void {
     async () => ({ agent, runtime: await loaded(host) }),
     () => watchScript(host),
   );
-  host.uninstall = installPageApi(tools);
+  const removePage = installPageApi(tools);
+  const removeHost = setToolHost(() => tools);
+  host.uninstall = () => {
+    removePage();
+    removeHost();
+  };
 }
 
 function uninstall(host: Host): void {
