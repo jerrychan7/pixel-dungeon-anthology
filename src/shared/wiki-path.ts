@@ -10,5 +10,11 @@ export function wikiPath(language: string, page: string): string {
   return `wiki/original/${prefix}${page === '' ? '' : `${page}/`}`;
 }
 
+/**
+ * 打包时写的清单，从部署根算：各语言的搜索数据带哈希的文件名。游戏页里的脚本靠它找到这些文件，
+ * 所以它自己的名字不带哈希。开发服务器没有它。
+ */
+export const WIKI_MANIFEST = 'assets/wiki-manifest.json';
+
 /** 游戏里链接上写的字。各种语言都写它，不翻译。 */
 export const WIKI_LABEL = 'Wiki';

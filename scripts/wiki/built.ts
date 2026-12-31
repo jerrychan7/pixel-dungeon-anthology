@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { type AtlasManifest, parseAtlasManifest } from '../../src/shared/atlas.ts';
 import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
+import { WIKI_MANIFEST } from '../../src/shared/wiki-path.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import {
@@ -562,6 +563,8 @@ function referenceProblems(site: Site): string[] {
       used.add(targetOf(from, reference.url)?.path ?? '');
     }
   }
+  // 清单由游戏页里的脚本读，没有 wiki 页面引用它。
+  used.add(WIKI_MANIFEST);
   for (const path of site.files) {
     if (WIKI_FILE.test(path) && !path.startsWith('wiki/') && !used.has(path)) {
       problems.push(`没有页面用到 ${path}`);
@@ -599,6 +602,21 @@ function searchProblems(site: Site): string[] {
     );
   }
   return problems;
+}
+
+// 清单里每种语言的搜索数据都要指到产物里的文件。
+function manifestProblems(site: Site): string[] {
+  if (!site.files.has(WIKI_MANIFEST)) {
+    return [`缺 ${WIKI_MANIFEST}`];
+  }
+  const data: unknown = JSON.parse(site.read(WIKI_MANIFEST));
+  const search: unknown =
+    typeof data === 'object' && data !== null && 'search' in data ? data.search : null;
+  return LANGUAGE_CODES.filter((code) => {
+    const path: unknown =
+      typeof search === 'object' && search !== null ? Reflect.get(search, code) : null;
+    return typeof path !== 'string' || !site.files.has(path);
+  }).map((code) => `${WIKI_MANIFEST}：${code} 的搜索数据没有指到文件`);
 }
 
 function limitOf(path: string): number {
@@ -658,6 +676,7 @@ export function wikiProblems(directory: string): string[] {
     ...spriteProblems(site),
     ...imageProblems(site),
     ...searchProblems(site),
+    ...manifestProblems(site),
     ...sizeProblems(site),
     ...offlineProblems(site),
   ];

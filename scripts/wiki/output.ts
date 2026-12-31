@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL } from '../../src/shared/project-url.ts';
+import { WIKI_MANIFEST } from '../../src/shared/wiki-path.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
 import { SHELL_FILE } from '../../src/wiki/layout/shell-file.ts';
 import { SITEMAP_FILE, sitemapXml } from '../seo/sitemap.ts';
@@ -123,6 +124,10 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   for (const { path, html } of site.pages) {
     files.set(path, shortened(path, renameAssets(html, names)));
   }
+  const search = Object.fromEntries(
+    languages.map(({ code }) => [code, names.get(module.searchPath(code))]),
+  );
+  files.set(WIKI_MANIFEST, JSON.stringify({ search }));
   // 整个网站的站点地图，首页和游戏页也在里面。页面清单只有生成器知道，所以在这里写。
   files.set(SITEMAP_FILE, sitemapXml(site.pages));
   const codes = languages.map(({ code }) => code);

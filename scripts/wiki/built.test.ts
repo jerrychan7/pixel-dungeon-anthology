@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
+import { WIKI_MANIFEST } from '../../src/shared/wiki-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import {
   isPage,
@@ -118,6 +119,8 @@ beforeAll(() => {
     write(good, search(code), entries);
     write(good, shell(code), shellOf(code));
   }
+  const files = Object.fromEntries(LANGUAGE_CODES.map((code) => [code, search(code)]));
+  write(good, WIKI_MANIFEST, JSON.stringify({ search: files }));
   write(good, 'sw.js', 'serviceWorker(self, {"files":[{"path":"index.html"}]});');
 });
 
@@ -221,6 +224,8 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     put('assets/wiki-rat.0000000000.webp', 'webp'),
     'wiki 不应当带原版图片的副本',
   ],
+  ['没有清单', drop(WIKI_MANIFEST), `缺 ${WIKI_MANIFEST}`],
+  ['清单指错文件', put(WIKI_MANIFEST, '{"search":{}}'), 'ja 的搜索数据没有指到文件'],
   ['删搜索文件', drop(search('ja')), '指到的文件不存在'],
   ['换成另一种语言的页面', edit(JA, 'lang="ja"', 'lang="ko"'), '页面的语言是 ko'],
   ['搜索数据是空的', put(search('ja'), '[]'), '只有 0 项'],
