@@ -307,6 +307,8 @@ export default {
     brightness: 'Macht den Dungeon heller.',
     quickslot: 'Zeigt den zweiten Schnellzugriff.',
     language: 'Ändert die Sprache des Spiels.',
+    agent:
+      'Ob eine KI in deinem Browser das Spiel sehen und spielen darf. An, solange du es nicht ausschaltest.',
   },
   title: {
     text: 'Vier Einträge: {play}, {rankings}, {badges} und {about}. In einer oberen Ecke liegen {settings}, die Sprachtaste und die Schaltfläche {wiki}, die dieses Wiki in einem neuen Tab öffnet; der Pfeil in der anderen führt zur Startseite der Website zurück.',

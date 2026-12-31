@@ -105,6 +105,7 @@ export default {
     quickslot: '두 번째 퀵 슬롯',
     music: '음악',
     sound: '효과음',
+    agent: '브라우저의 AI가 게임을 보고 조작하도록 허용',
   },
   WndLicenses: {
     originalGame: '원작 게임',

@@ -88,7 +88,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/QuickSlot.ts', 'ui/windows/WndSettings.tsx'],
-    digest: '1ec9b9e000db',
+    digest: 'c6dd23dc89d7',
     keys: ['part.secondQuickslot'],
   },
   {
@@ -208,7 +208,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/windows/WndSettings.tsx'],
-    digest: '76e40c4a3d92',
+    digest: '62c6f3f5f946',
     keys: [
       'how.zoomButtons',
       'set.zoomOut',
@@ -220,6 +220,7 @@ export const textRules: readonly RuleGroup[] = [
       'set.sound',
       'set.brightness',
       'set.quickslot',
+      'set.agent',
       'set.language',
     ],
   },
@@ -310,7 +311,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['render/scenes/CellSelector.ts', 'ui/windows/WndSettings.tsx'],
-    digest: '71295de0791d',
+    digest: '364dac95712d',
     keys: ['camera.text'],
   },
   {

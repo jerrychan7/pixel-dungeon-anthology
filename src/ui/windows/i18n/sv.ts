@@ -105,6 +105,7 @@ export default {
     quickslot: 'Andra snabbplatsen',
     music: 'Musik',
     sound: 'Ljudeffekter',
+    agent: 'Låt AI i webbläsaren se och spela spelet',
   },
   WndLicenses: {
     originalGame: 'Originalspelet',

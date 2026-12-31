@@ -87,6 +87,7 @@ export default {
     quickslot: 'Δεύτερη ταχεία θέση',
     music: 'Μουσική',
     sound: 'Ηχητικά εφέ',
+    agent: 'Να βλέπει και να παίζει το παιχνίδι η AI του περιηγητή',
   },
   WndLicenses: {
     originalGame: 'Αρχικό παιχνίδι',

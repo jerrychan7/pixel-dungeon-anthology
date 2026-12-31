@@ -106,6 +106,7 @@ export default {
     quickslot: 'Другі хуткі слот',
     music: 'Музыка',
     sound: 'Гукавыя эфекты',
+    agent: 'Дазволіць ШІ ў браўзеры бачыць гульню і гуляць',
   },
   WndLicenses: {
     originalGame: 'Арыгінальная гульня',

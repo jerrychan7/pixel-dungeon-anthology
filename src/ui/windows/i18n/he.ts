@@ -105,6 +105,7 @@ export default {
     quickslot: 'משבצת מהירה שנייה',
     music: 'מוזיקה',
     sound: 'אפקטים קוליים',
+    agent: 'לאפשר לבינה מלאכותית בדפדפן לראות ולשחק',
   },
   WndLicenses: {
     originalGame: 'המשחק המקורי',

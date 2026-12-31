@@ -308,6 +308,7 @@ export default {
     brightness: 'Heligas la labirinton.',
     quickslot: 'Montras la duan rapidingon.',
     language: 'Ŝanĝas la lingvon de la ludo.',
+    agent: 'Ĉu AI en via retumilo rajtas vidi kaj ludi la ludon. Ŝaltita, ĝis vi malŝaltos ĝin.',
   },
   title: {
     text: 'Kvar eroj: {play}, {rankings}, {badges} kaj {about}. La butono {settings}, la lingva butono kaj la butono {wiki}, kiu malfermas ĉi tiun Vikion en nova langeto, estas en unu supra angulo, kaj la sago en la alia revenigas vin al la hejmpaĝo de la retejo.',

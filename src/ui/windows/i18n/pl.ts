@@ -105,6 +105,7 @@ export default {
     quickslot: 'Drugi szybki slot',
     music: 'Muzyka',
     sound: 'Odgłosy',
+    agent: 'Pozwól AI w przeglądarce widzieć grę i grać',
   },
   WndLicenses: {
     originalGame: 'Oryginalna gra',

@@ -306,6 +306,7 @@ export default {
     brightness: 'Da más luz a la mazmorra.',
     quickslot: 'Muestra el segundo acceso rápido.',
     language: 'Cambia el idioma del juego.',
+    agent: 'Si una IA de tu navegador puede ver el juego y jugar. Activado mientras no lo apagues.',
   },
   title: {
     text: 'Cuatro entradas: {play}, {rankings}, {badges} y {about}. El botón {settings}, el del idioma y un botón {wiki} que abre esta wiki en una pestaña nueva comparten una esquina superior, y la flecha de la otra vuelve a la página de inicio del sitio.',

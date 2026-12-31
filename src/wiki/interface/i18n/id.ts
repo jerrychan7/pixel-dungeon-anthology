@@ -301,6 +301,8 @@ export default {
     brightness: 'Membuat dungeon lebih terang.',
     quickslot: 'Menampilkan slot cepat kedua.',
     language: 'Mengganti bahasa game.',
+    agent:
+      'Apakah AI di peramban Anda boleh melihat dan memainkan gim. Aktif selama tidak Anda matikan.',
   },
   title: {
     text: 'Ada empat pilihan: {play}, {rankings}, {badges}, dan {about}. Tombol {settings}, tombol bahasa, dan tombol {wiki} yang membuka Wiki ini di tab baru berbagi satu sudut atas, dan panah di sudut atas lainnya kembali ke beranda situs.',

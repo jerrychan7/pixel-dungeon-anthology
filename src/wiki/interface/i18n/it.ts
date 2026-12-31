@@ -306,6 +306,8 @@ export default {
     brightness: 'Rende il dungeon più luminoso.',
     quickslot: 'Mostra la seconda casella rapida.',
     language: 'Cambia la lingua del gioco.',
+    agent:
+      'Se un’IA nel tuo browser può vedere il gioco e giocare. Attivo finché non lo disattivi.',
   },
   title: {
     text: "Quattro voci: {play}, {rankings}, {badges} e {about}. In uno degli angoli in alto ci sono il pulsante {settings}, il pulsante della lingua e un pulsante {wiki} che apre questo wiki in una nuova scheda; la freccia nell'altro angolo riporta alla pagina iniziale del sito.",

@@ -501,6 +501,7 @@
       "WndSettings.sound",
       "WndSettings.brightness",
       "WndSettings.quickslot",
+      "WndSettings.agent",
       "Language.label"
     ],
     "title": [
@@ -508,6 +509,7 @@
       "WndSettings.immersive",
       "WndSettings.music",
       "WndSettings.sound",
+      "WndSettings.agent",
       "Language.label"
     ]
   },

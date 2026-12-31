@@ -25,6 +25,8 @@ const SOUND = [
   ['WndSettings.sound', 'set.sound'],
 ] as const;
 
+const AGENT = ['WndSettings.agent', 'set.agent'] as const;
+
 export const SETTINGS_IN_GAME = [
   ['WndSettings.zoomOut', 'set.zoomOut'],
   ['WndSettings.defaultZoom', 'set.defaultZoom'],
@@ -32,6 +34,7 @@ export const SETTINGS_IN_GAME = [
   ...SOUND,
   ['WndSettings.brightness', 'set.brightness'],
   ['WndSettings.quickslot', 'set.quickslot'],
+  AGENT,
   ['Language.label', 'set.language'],
 ] as const;
 
@@ -39,6 +42,7 @@ export const SETTINGS_TITLE = [
   ['WndSettings.scaleUp', 'set.scaleUp'],
   ['WndSettings.immersive', 'set.immersive'],
   ...SOUND,
+  AGENT,
   ['Language.label', 'set.language'],
 ] as const;
 

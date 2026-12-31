@@ -308,6 +308,8 @@ export default {
     brightness: 'Rend le donjon plus lumineux.',
     quickslot: 'Affiche le deuxième raccourci.',
     language: 'Change la langue du jeu.',
+    agent:
+      'Indique si une IA de votre navigateur peut voir le jeu et y jouer. Activé tant que vous ne le désactivez pas.',
   },
   title: {
     text: "Quatre entrées : {play}, {rankings}, {badges} et {about}. Le bouton « {settings} », le bouton de langue et un bouton {wiki} qui ouvre ce wiki dans un nouvel onglet se partagent un coin en haut, et la flèche dans l'autre coin ramène à la page d'accueil du site.",

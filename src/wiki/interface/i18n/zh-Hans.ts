@@ -279,6 +279,7 @@ export default {
     brightness: '让地牢亮一些。',
     quickslot: '显示第二格快捷栏。',
     language: '换游戏的语言。',
+    agent: '浏览器里的 AI 能不能查看和操作游戏。默认开着。',
   },
   title: {
     text: '四个入口：{play}、{rankings}、{badges}、{about}。一个上角是{settings}按钮、语言按钮和在新标签页打开 Wiki 的 {wiki} 按钮，另一个上角的箭头回网站首页。',

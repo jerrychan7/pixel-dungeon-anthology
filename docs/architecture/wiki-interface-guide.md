@@ -171,8 +171,8 @@
 | 日志 | 记着井、炼金锅、花园、雕像、献祭之火和任务角色在第几层，现在这一层的是黄色。商店不记 | [WndJournal.tsx](/src/ui/windows/WndJournal.tsx#WndJournal) | 同 |
 | 检视怪物 | 说明、血条、它身上的状态，最后一句是它现在在睡觉、游荡、追杀、逃跑还是平和 | [WndInfoMob.tsx](/src/ui/windows/WndInfoMob.tsx#WndInfoMob)、[AiState.ts](/src/logic/actors/mobs/AiState.ts#Sleeping,Wandering) | 同 |
 | 检视别的 | 英雄自己是英雄窗口；物品、植物、地形是说明；现在看不见的地方只说地形；没去过的地方说不知道 | [describe-cell.ts](/src/logic/queries/describe-cell.ts#describeCell) | 同 |
-| 游戏里的设置 | 缩放、音乐、音效、亮度、第二快捷栏、语言 | [WndSettings.tsx](/src/ui/windows/WndSettings.tsx#WndSettings) | 语言是网页版的 |
-| 标题页的设置 | 放大界面、全屏、音乐、音效、语言。浏览器不支持全屏时没有那一项 | 同上 | 没有横竖屏按钮，按窗口形状自动排 |
+| 游戏里的设置 | 缩放、音乐、音效、亮度、第二快捷栏、让 AI 查看和操作游戏的开关、语言 | [WndSettings.tsx](/src/ui/windows/WndSettings.tsx#WndSettings) | AI 开关和语言是网页版的 |
+| 标题页的设置 | 放大界面、全屏、音乐、音效、让 AI 查看和操作游戏的开关、语言。浏览器不支持全屏时没有那一项 | 同上 | 没有横竖屏按钮，按窗口形状自动排 |
 
 买卖、领奖、铁匠、选专精、复活这些问话的窗口写着自己要做什么，不逐个说明。它们的规则归角色和机制的页面。
 

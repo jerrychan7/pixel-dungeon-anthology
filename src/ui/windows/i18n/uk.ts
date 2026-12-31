@@ -105,6 +105,7 @@ export default {
     quickslot: 'Друга швидка комірка',
     music: 'Музика',
     sound: 'Звуки',
+    agent: 'Дозволити ШІ в браузері бачити гру й грати',
   },
   WndLicenses: {
     originalGame: 'Оригінальна гра',

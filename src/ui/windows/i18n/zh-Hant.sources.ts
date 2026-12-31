@@ -84,6 +84,7 @@ export default {
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
+  'WndSettings.agent': { own: '自译，未经母语者审校' },
   'Language.unreviewed': { own: '自译，未经母语者审校' },
   'Language.label': { own: '自译，未经母语者审校' },
   'Language.saveFailed': { own: '自译，未经母语者审校' },

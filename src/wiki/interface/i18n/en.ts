@@ -315,6 +315,7 @@ export const en = {
     brightness: 'Makes the dungeon brighter.',
     quickslot: 'Shows the second quickslot.',
     language: 'Changes the language of the game.',
+    agent: 'Whether an AI in your browser may see and play the game. On unless you turn it off.',
   },
   title: {
     text: 'Four entries: {play}, {rankings}, {badges} and {about}. {settings}, the language button and a {wiki} button that opens this Wiki in a new tab share one upper corner, and the arrow in the other goes back to the site’s home page.',

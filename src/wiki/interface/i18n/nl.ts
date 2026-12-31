@@ -309,6 +309,7 @@ export default {
     brightness: 'Maakt de kerker lichter.',
     quickslot: 'Toont het tweede snelvak.',
     language: 'Verandert de taal van het spel.',
+    agent: 'Of een AI in je browser het spel mag zien en spelen. Aan, tenzij je het uitzet.',
   },
   title: {
     text: 'Vier knoppen: {play}, {rankings}, {badges} en {about}. {settings}, de taalknop en een knop {wiki} die deze wiki in een nieuw tabblad opent, staan samen in één bovenhoek. De pijl in de andere hoek gaat terug naar de startpagina van de site.',

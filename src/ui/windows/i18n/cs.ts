@@ -105,6 +105,7 @@ export default {
     quickslot: 'Druhá rychlá volba',
     music: 'Hudba',
     sound: 'Zvukové efekty',
+    agent: 'Dovolit AI v prohlížeči sledovat a ovládat hru',
   },
   WndLicenses: {
     originalGame: 'Původní hra',

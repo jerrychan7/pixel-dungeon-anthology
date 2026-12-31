@@ -105,6 +105,7 @@ export default {
     quickslot: 'Deuxième raccourci',
     music: 'Musique',
     sound: 'Effets sonores',
+    agent: 'Laisser l’IA du navigateur voir et jouer',
   },
   WndLicenses: {
     originalGame: 'Jeu original',

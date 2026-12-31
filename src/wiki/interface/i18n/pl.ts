@@ -311,6 +311,8 @@ export default {
     brightness: 'Rozjaśnia lochy.',
     quickslot: 'Pokazuje drugi szybki slot.',
     language: 'Zmienia język gry.',
+    agent:
+      'Czy AI w twojej przeglądarce może widzieć grę i w nią grać. Włączone, dopóki tego nie wyłączysz.',
   },
   title: {
     text: 'Cztery pozycje: {play}, {rankings}, {badges} i {about}. W jednym górnym rogu są: {settings}, przycisk języka i przycisk {wiki}, który otwiera tę Wiki w nowej karcie, a strzałka w drugim rogu wraca na stronę główną witryny.',

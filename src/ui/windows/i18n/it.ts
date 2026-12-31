@@ -105,6 +105,7 @@ export default {
     quickslot: 'Seconda casella rapida',
     music: 'Musica',
     sound: 'Effetti sonori',
+    agent: 'Consenti all’IA del browser di vedere e giocare',
   },
   WndLicenses: {
     originalGame: 'Gioco originale',

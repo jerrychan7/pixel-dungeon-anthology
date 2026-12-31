@@ -105,6 +105,7 @@ export default {
     quickslot: 'Tweede snelvak',
     music: 'Muziek',
     sound: 'Geluidseffecten',
+    agent: 'AI in je browser het spel laten zien en spelen',
   },
   WndLicenses: {
     originalGame: 'Origineel spel',

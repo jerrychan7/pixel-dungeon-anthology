@@ -105,6 +105,7 @@ export default {
     quickslot: 'Второй слот',
     music: 'Музыка',
     sound: 'Звуковые эффекты',
+    agent: 'Разрешить ИИ в браузере видеть игру и играть',
   },
   WndLicenses: {
     originalGame: 'Оригинальная игра',

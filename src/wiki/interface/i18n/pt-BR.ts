@@ -305,6 +305,7 @@ export default {
     brightness: 'Deixa a masmorra mais clara.',
     quickslot: 'Mostra o segundo atalho.',
     language: 'Muda o idioma do jogo.',
+    agent: 'Se uma IA no seu navegador pode ver o jogo e jogar. Ligado até você desligar.',
   },
   title: {
     text: 'Quatro opções: {play}, {rankings}, {badges} e {about}. O botão {settings}, o botão de idioma e um botão {wiki}, que abre esta Wiki em uma nova aba, ficam em um dos cantos de cima, e a seta no outro volta para a página inicial do site.',

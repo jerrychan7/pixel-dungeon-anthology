@@ -105,6 +105,7 @@ export default {
     quickslot: 'Ô dùng nhanh thứ hai',
     music: 'Nhạc',
     sound: 'Hiệu ứng âm thanh',
+    agent: 'Cho AI trong trình duyệt xem và chơi',
   },
   WndLicenses: {
     originalGame: 'Trò chơi gốc',

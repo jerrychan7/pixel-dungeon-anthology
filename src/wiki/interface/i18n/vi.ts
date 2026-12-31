@@ -296,6 +296,8 @@ export default {
     brightness: 'Làm hầm ngục sáng hơn.',
     quickslot: 'Hiện ô dùng nhanh thứ hai.',
     language: 'Đổi ngôn ngữ của trò chơi.',
+    agent:
+      'AI trong trình duyệt của bạn có được xem và chơi trò chơi hay không. Bật cho đến khi bạn tắt.',
   },
   title: {
     text: 'Bốn mục: {play}, {rankings}, {badges} và {about}. Nút {settings}, nút ngôn ngữ và nút {wiki} (mở Wiki này trong thẻ mới) nằm chung ở một góc trên, còn mũi tên ở góc kia đưa về trang chủ của trang web.',

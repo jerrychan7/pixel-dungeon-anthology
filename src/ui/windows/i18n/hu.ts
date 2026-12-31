@@ -105,6 +105,7 @@ export default {
     quickslot: 'Második gyorsmező',
     music: 'Zene',
     sound: 'Hangeffektek',
+    agent: 'A böngésző MI-je láthatja és játszhatja a játékot',
   },
   WndLicenses: {
     originalGame: 'Eredeti játék',

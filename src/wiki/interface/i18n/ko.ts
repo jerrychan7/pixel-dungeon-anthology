@@ -296,6 +296,7 @@ export default {
     brightness: '던전을 더 밝게 합니다.',
     quickslot: '두 번째 퀵슬롯을 표시합니다.',
     language: '게임의 언어를 바꿉니다.',
+    agent: '브라우저의 AI가 게임을 보고 조작할 수 있는지 정합니다. 처음에는 켜져 있습니다.',
   },
   title: {
     text: '항목은 {play}, {rankings}, {badges}, {about}의 네 가지입니다. {settings}, 언어 버튼, 이 위키를 새 탭에서 여는 {wiki} 버튼은 위쪽 한 모서리에 함께 있고, 다른 쪽 모서리의 화살표는 사이트의 첫 페이지로 돌아갑니다.',

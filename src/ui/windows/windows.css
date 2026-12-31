@@ -268,10 +268,11 @@
 }
 
 /* 设置：一列，缩放的三个按钮排成一行。 */
+/* 原版两个按钮之间空 2。这里比原版多几项，空 1，矮屏幕上才放得下。 */
 .pd-settings {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--px) * 2);
+  gap: var(--px);
 }
 
 .pd-languages > .pd-button[aria-busy='true'] {

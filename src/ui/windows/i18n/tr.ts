@@ -87,6 +87,7 @@ export default {
     quickslot: 'İkinci hızlı yuva',
     music: 'Müzik',
     sound: 'Ses Efektleri',
+    agent: 'Tarayıcıdaki yapay zekâ oyunu görsün ve oynasın',
   },
   WndLicenses: {
     originalGame: 'Orijinal oyun',

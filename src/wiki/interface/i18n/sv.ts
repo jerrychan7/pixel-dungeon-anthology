@@ -306,6 +306,7 @@ export default {
     brightness: 'Gör fängelsehålan ljusare.',
     quickslot: 'Visar den andra snabbplatsen.',
     language: 'Byter språk i spelet.',
+    agent: 'Om en AI i din webbläsare får se och spela spelet. På tills du stänger av det.',
   },
   title: {
     text: 'Fyra val: {play}, {rankings}, {badges} och {about}. Knappen {settings}, språkknappen och knappen {wiki}, som öppnar den här wikin i en ny flik, ligger i samma övre hörn. Pilen i det andra hörnet går tillbaka till webbplatsens startsida.',

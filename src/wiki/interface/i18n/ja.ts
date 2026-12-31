@@ -296,6 +296,7 @@ export default {
     brightness: 'ダンジョンを明るくする。',
     quickslot: '二番目のクイックスロットを表示する。',
     language: 'ゲームの言語を変える。',
+    agent: 'ブラウザの AI がゲームを見たり操作したりできるかどうか。初期状態はオンです。',
   },
   title: {
     text: '項目は{play}、{rankings}、{badges}、{about}の四つ。上の片隅には{settings}、言語のボタン、このWikiを新しいタブで開く{wiki}ボタンが並び、反対側の隅の矢印でサイトのトップページに戻る。',

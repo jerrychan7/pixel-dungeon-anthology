@@ -312,6 +312,8 @@ export default {
     brightness: 'Világosabbá teszi a kazamatát.',
     quickslot: 'Megjeleníti a második gyorsmezőt.',
     language: 'Megváltoztatja a játék nyelvét.',
+    agent:
+      'Megadja, hogy a böngésződben futó MI láthatja-e és játszhatja-e a játékot. Be van kapcsolva, amíg ki nem kapcsolod.',
   },
   title: {
     text: 'Négy menüpont: {play}, {rankings}, {badges} és {about}. Az egyik felső sarokban van a {settings} gomb, a nyelvválasztó gomb és a {wiki} gomb, amely új lapon nyitja meg ezt a wikit. A másik sarokban lévő nyíl visszavisz az oldal kezdőlapjára.',

@@ -105,6 +105,7 @@ export default {
     quickslot: 'Segundo atalho',
     music: 'Música',
     sound: 'Efeitos Sonoros',
+    agent: 'Deixar uma IA do navegador ver e jogar',
   },
   WndLicenses: {
     originalGame: 'Jogo original',

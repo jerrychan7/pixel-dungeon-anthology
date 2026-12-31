@@ -111,6 +111,7 @@ export const en = {
     quickslot: 'Second quickslot',
     music: 'Music',
     sound: 'Sound FX',
+    agent: 'Let AI in your browser see and play the game',
   },
   WndLicenses: {
     originalGame: 'Original game',

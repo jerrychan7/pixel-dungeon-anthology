@@ -301,6 +301,8 @@ export default {
     brightness: 'Mencerahkan kurungan bawah tanah.',
     quickslot: 'Menunjukkan slot pantas kedua.',
     language: 'Menukar bahasa permainan.',
+    agent:
+      'Sama ada AI dalam pelayar anda boleh melihat dan bermain permainan ini. Aktif selagi tidak dimatikan.',
   },
   title: {
     text: 'Empat pilihan: “{play}”, “{rankings}”, “{badges}” dan “{about}”. Butang “{settings}”, butang bahasa dan butang “{wiki}” yang membuka Wiki ini dalam tab baharu berkongsi satu penjuru atas, dan anak panah di penjuru atas yang satu lagi kembali ke laman utama tapak web.',

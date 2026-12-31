@@ -108,6 +108,7 @@ export default {
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
+  'WndSettings.agent': { own: '自译，未经母语者审校' },
   'WndLicenses.originalGame': { own: '自译，未经母语者审校' },
   'WndLicenses.translations': { own: '自译，未经母语者审校' },
   'WndLicenses.languageIcon': { own: '自译，未经母语者审校' },

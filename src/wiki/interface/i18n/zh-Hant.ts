@@ -278,6 +278,7 @@ export default {
     brightness: '讓地牢更亮。',
     quickslot: '顯示第二快捷欄。',
     language: '更換遊戲的語言。',
+    agent: '瀏覽器裡的 AI 能不能查看和操作遊戲。預設開啟。',
   },
   title: {
     text: '四個入口：{play}、{rankings}、{badges}、{about}。一個上角放著{settings}按鈕、語言按鈕和在新分頁打開本 Wiki 的 {wiki} 按鈕，另一個上角的箭頭回到網站首頁。',

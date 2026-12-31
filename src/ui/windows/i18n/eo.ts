@@ -106,6 +106,7 @@ export default {
     quickslot: 'Dua rapidingo',
     music: 'Muziko',
     sound: 'Sonefektoj',
+    agent: 'Permesi al AI en la retumilo vidi kaj ludi la ludon',
   },
   WndLicenses: {
     originalGame: 'Originala ludo',

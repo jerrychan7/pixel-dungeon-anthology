@@ -105,6 +105,7 @@ export default {
     quickslot: '2.º acceso rápido',
     music: 'Música',
     sound: 'Sonido',
+    agent: 'Dejar que una IA del navegador vea y juegue',
   },
   WndLicenses: {
     originalGame: 'Juego original',

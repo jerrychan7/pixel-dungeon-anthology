@@ -74,6 +74,7 @@ export const sources = {
   'WndSettings.quickslot': ['windows/WndSettings', 'TXT_QUICKSLOT'],
   'WndSettings.music': ['windows/WndSettings', 'TXT_MUSIC'],
   'WndSettings.sound': ['windows/WndSettings', 'TXT_SOUND'],
+  'WndSettings.agent': { own: '原版没有 AI 操作：让 AI 查看和操作游戏的开关' },
   'WndLicenses.originalGame': { own: '原版没有开源许可窗口' },
   'WndLicenses.translations': { own: '原版没有开源许可窗口' },
   'WndLicenses.languageIcon': { own: '原版没有开源许可窗口' },

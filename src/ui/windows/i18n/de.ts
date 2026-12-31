@@ -105,6 +105,7 @@ export default {
     quickslot: 'Zweite Schnellauswahl',
     music: 'Musik',
     sound: 'Toneffekte',
+    agent: 'KI im Browser das Spiel sehen und spielen lassen',
   },
   WndLicenses: {
     originalGame: 'Originalspiel',

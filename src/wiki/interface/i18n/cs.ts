@@ -308,6 +308,7 @@ export default {
     brightness: 'Zesvětlí kobku.',
     quickslot: 'Zobrazí druhou rychlou volbu.',
     language: 'Změní jazyk hry.',
+    agent: 'Zda smí AI ve vašem prohlížeči hru sledovat a ovládat. Zapnuto, dokud to nevypnete.',
   },
   title: {
     text: 'Čtyři položky: {play}, {rankings}, {badges} a {about}. V jednom horním rohu je tlačítko {settings}, tlačítko jazyka a tlačítko {wiki}, které otevře tuto wiki na nové kartě. Šipka v druhém rohu vede zpět na domovskou stránku webu.',

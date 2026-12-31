@@ -105,6 +105,7 @@ export default {
     quickslot: '二番目のクイックスロット',
     music: '音楽',
     sound: '効果音',
+    agent: 'ブラウザの AI にゲームの閲覧と操作を許可',
   },
   WndLicenses: {
     originalGame: '原作ゲーム',

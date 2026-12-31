@@ -2,9 +2,10 @@
 // 对应 [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#WndSettings,TXT_ZOOM_IN,TXT_ZOOM_OUT,TXT_ZOOM_DEFAULT,TXT_SCALE_UP,TXT_IMMERSIVE,TXT_MUSIC,TXT_SOUND,TXT_BRIGHTNESS,TXT_QUICKSLOT,btnZoomOut,btnZoomIn,zoom,updateEnabled)。
 // 横竖屏的按钮不移植，按窗口形状自动排版。「Immersive mode」改成浏览器的全屏，不保存：
 // 浏览器只在玩家操作时让页面进全屏。第二格快捷栏归逻辑，不进设置。
-// 选语言的一项是本项目加的。
+// 选语言的一项和让 AI 玩游戏的开关是本项目加的。
 
 import { createSignal, onSettled, Show, flush } from 'solid-js';
+import { setToolsAllowed, toolsAllowed } from '../agent/allowed';
 import { appSettings } from '../app-settings';
 import { music, setSoundEffects } from '../audio';
 import { fitPageScale } from '../page-scale';
@@ -155,6 +156,7 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
   const [choosing, setChoosing] = createSignal(false);
   const [musicOn, setMusicOn] = createSignal(appSettings.music());
   const [soundOn, setSoundOn] = createSignal(appSettings.soundFx());
+  const [agentOn, setAgentOn] = createSignal(toolsAllowed());
   let list: HTMLDivElement | undefined;
   const options = () => (
     <div
@@ -188,6 +190,14 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         }}
       />
       <Show when={props.game}>{(game) => <GameOptions game={game()} />}</Show>
+      <Checkbox
+        label={t('WndSettings.agent')}
+        checked={agentOn()}
+        onChange={(on) => {
+          setAgentOn(on);
+          setToolsAllowed(on);
+        }}
+      />
       <LanguageChoice
         onClick={() => {
           setChoosing(true);

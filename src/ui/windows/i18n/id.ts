@@ -105,6 +105,7 @@ export default {
     quickslot: 'Slot cepat kedua',
     music: 'Musik',
     sound: 'Suara FX',
+    agent: 'Izinkan AI di peramban melihat dan memainkan gim',
   },
   WndLicenses: {
     originalGame: 'Game asli',

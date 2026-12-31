@@ -104,6 +104,7 @@ export default {
     quickslot: '第二快捷栏',
     music: '音乐',
     sound: '音效',
+    agent: '让浏览器里的 AI 查看和操作游戏',
   },
   WndLicenses: {
     originalGame: '原版游戏',

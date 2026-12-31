@@ -105,6 +105,7 @@ export default {
     quickslot: 'Slot Pantas Kedua',
     music: 'Muzik',
     sound: 'FX Bunyi',
+    agent: 'Benarkan AI dalam pelayar melihat dan bermain',
   },
   WndLicenses: {
     originalGame: 'Permainan asal',

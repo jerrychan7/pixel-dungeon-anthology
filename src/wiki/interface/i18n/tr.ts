@@ -305,6 +305,8 @@ export default {
     brightness: 'Zindanı daha parlak yapar.',
     quickslot: 'İkinci hızlı yuvayı gösterir.',
     language: 'Oyunun dilini değiştirir.',
+    agent:
+      'Tarayıcınızdaki bir yapay zekânın oyunu görüp oynayabileceğini belirler. Siz kapatmadıkça açıktır.',
   },
   title: {
     text: "Dört seçenek: {play}, {rankings}, {badges} ve {about}. Üst köşelerin birinde {settings}, dil düğmesi ve bu Wiki'yi yeni sekmede açan {wiki} düğmesi bulunur; diğer köşedeki ok sitenin ana sayfasına döner.",
