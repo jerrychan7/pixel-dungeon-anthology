@@ -65,6 +65,16 @@ describe('设置', () => {
     expect(read(createSettings(store, 'original'))).toEqual([false, -2, false, false, true]);
   });
 
+  test('让 AI 玩游戏的开关默认开、暂停默认没按，改过以后刷新仍在', () => {
+    const store = memory();
+    const settings = createSettings(store, 'original');
+    expect([settings.agent(), settings.agentPaused()]).toEqual([true, false]);
+    settings.setAgent(false);
+    settings.setAgentPaused(true);
+    const reloaded = createSettings(store, 'original');
+    expect([reloaded.agent(), reloaded.agentPaused()]).toEqual([false, true]);
+  });
+
   test('开关存着坏值时回到默认值', () => {
     const store = memory();
     for (const key of ['intro', 'scaleup', 'music', 'soundfx', 'brightness']) {

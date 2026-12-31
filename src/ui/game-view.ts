@@ -8,11 +8,11 @@ import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
-import { files } from '@logic/outside';
+import { files, type GameOutput } from '@logic/outside';
 import { type Key, Keys } from '@platform/Keys';
 import { Game } from '@platform/Game';
 import { listenToKeys, listenToPointers } from '@platform/browser-input';
-import { runGame } from '@platform/game-host';
+import { advanceHidden, runGame } from '@platform/game-host';
 import { clearInput, processInput } from '@platform/input-queue';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { createFonts, useCanvasFonts } from '@render/scenes/fonts';
@@ -22,6 +22,9 @@ import { GameScene } from '@render/scenes/GameScene';
 import { Scene } from '@render/noosa/Scene';
 import { SceneLoop } from '@render/scene-loop';
 import { createWebGL2Renderer } from '@render/webgl2';
+import type { DungeonAgent, PauseControl } from './agent/bridge';
+import type { Background } from './agent/port';
+import { agentHost } from './agent/host';
 import { appSettings } from './app-settings';
 import { playSceneMusic, playSoundEvent } from './audio';
 import { windowContent, type WindowContent } from './DungeonUi';
@@ -38,7 +41,7 @@ import { reportThrows } from './report-throws';
 import { setGameOutput } from './game-output';
 import { closeForTravel, createSurfaceBadge } from './leave-dungeon';
 import { createSession, type Session } from './game-session';
-import { setSettingsGame } from './windows/settings-game';
+import { type SettingsGame, setSettingsGame } from './windows/settings-game';
 import { createHud, type HudState } from './hud/hud-state';
 import { listenToLog, retellLog, wipeLog } from './hud/log-store';
 import { applyUiFonts } from './bitmap-font-css';
@@ -48,6 +51,8 @@ import { applyUiScale } from './widgets/scale';
 
 /** 画面跑起来以后交给页面的界面部分。 */
 export interface UiSink {
+  /** 这一局接了 AI 时给一次，用来画暂停按钮 */
+  onAgent?(pause: PauseControl): void;
   onSession(session: Session<WindowContent>): void;
   /** 每建一层地牢给一个新的 */
   onHud(hud: HudState): void;
@@ -72,7 +77,7 @@ export interface Travel {
   abort(): void;
 }
 
-function launchGame(launch: Launch): void {
+function launchGame(launch: Launch, failed?: () => void): void {
   let found = true;
   try {
     if (launch.kind === 'new') {
@@ -85,6 +90,7 @@ function launchGame(launch: Launch): void {
   } catch (error) {
     console.error(error);
     GameInput.closeLevel();
+    failed?.();
     throw new Error(found ? ERR_GENERIC : ERR_FILE_NOT_FOUND, { cause: error });
   }
 }
@@ -116,6 +122,24 @@ interface DungeonOptions {
   readonly exit: (to: DungeonExit) => void;
   readonly onError: (error: unknown) => void;
   readonly ui: UiSink;
+  /** 页面在后台时 AI 用它推进这个画面 */
+  readonly background: () => Background;
+}
+
+// AI 在后台推进时一帧算经过多少秒，和每秒 60 帧的屏幕一样。
+const HIDDEN_FRAME_SECONDS = 1 / 60;
+
+// AI 第一次调用以后才造。loop 建好以后才有，advance 和 save 调用时才取。
+function backgroundOf(loop: () => Game | null): () => Background {
+  return () => ({
+    advance: () => {
+      const game = loop();
+      return game === null || advanceHidden(game, HIDDEN_FRAME_SECONDS);
+    },
+    save: () => {
+      loop()?.onPause();
+    },
+  });
 }
 
 // 过场页盖着的时候用的空场景。
@@ -138,20 +162,168 @@ function guardedLogic(
   return { queries, input };
 }
 
+// 把这个地牢画面接给 AI。第一次调用工具以前只是登记一下。
+function attachAgent(
+  input: typeof GameInput,
+  frozen: () => boolean,
+  session: () => Session<WindowContent>,
+  leave: (to: DungeonExit) => void,
+  { launch, background }: Pick<DungeonOptions, 'launch' | 'background'>,
+) {
+  // 界面拿着这一份。AI 接上来以后，里面的方法换成记下真人操作的。
+  const ui = { ...input };
+  const bridge = agentHost.attach({
+    input,
+    ui,
+    frozen,
+    background,
+    run: launch.heroClass,
+    fresh: launch.kind === 'new',
+    withdrawWindow: (question) => {
+      session().withdraw(question);
+    },
+    closeAnswerless: () => {
+      session().stack.closeAnswerless();
+    },
+    leave: () => {
+      leave({ kind: 'menu' });
+    },
+  });
+  return { bridge, ui };
+}
+
+// 走到地面或带着护身符离开地牢。
+function leaveUpward(
+  to: DungeonExit,
+  stopped: () => boolean,
+  input: typeof GameInput,
+  surfaceBadge: ReturnType<typeof createSurfaceBadge>,
+  exit: (to: DungeonExit) => void,
+): void {
+  // notify 执行期间不能调用 GameInput。存档逻辑在发事件之前已经处理好了。
+  queueMicrotask(() => {
+    if (stopped()) {
+      return;
+    }
+    // 徽章的事件要在关掉这一层以前发。
+    const left = to.kind === 'surface' ? { ...to, badge: surfaceBadge.reach(input) } : to;
+    input.closeLevel();
+    exit(left);
+  });
+}
+
+// 过场页盖着时画面是空场景，AI 那边照样要一帧一帧地等。
+function waitingScene(tick: () => void): new () => Scene {
+  return class extends BlankScene {
+    override update(): void {
+      super.update();
+      tick();
+    }
+  };
+}
+
+// 逻辑的事件和提问在界面处理完以后再告诉 AI。
+function tellAgent(output: GameOutput, agent: DungeonAgent): GameOutput {
+  return {
+    notify: (event) => {
+      output.notify(event);
+      agent.notify(event);
+    },
+    ask: (question) => {
+      output.ask(question);
+      agent.ask(question);
+    },
+    withdraw: (question) => {
+      output.withdraw(question);
+      agent.withdraw(question);
+    },
+  };
+}
+
+// 换了语言以后把地牢里的字换掉。过场页盖着时 scene 是 null。
+function retranslateDungeon(
+  session: Session<WindowContent>,
+  scene: GameScene | null,
+  hud: HudState | null,
+  ui: UiSink,
+): void {
+  useFontsForLanguage();
+  // 打开着的窗口里是旧语言拼好的字。规则代码正等着回答的窗口留着。
+  session.stack.closeAnswerless();
+  // 过场页盖着时不用管，新一层建好时界面件会重新做。
+  if (scene !== null && hud !== null) {
+    applyDungeonFonts(scene.defaultZoom);
+    hud.retranslate();
+    // 交一个新对象，界面件拆掉重建，里面固定的文字才会重新取。
+    ui.onHud({ ...hud });
+    // 先让界面件建出来，它们的动画才找得到。
+    flush();
+    finishAnimations();
+  }
+  // 放在换字体和重建界面件以后：行数要按新字体量。过场页盖着时也要重写。
+  retellLog();
+}
+
+// 地牢在推进时按键交给会话。
+function keysFor(session: Session<WindowContent>, running: () => boolean) {
+  return {
+    onSignal: (key: Key): void => {
+      if (running()) {
+        session.key(key);
+      }
+    },
+  };
+}
+
+// 设置窗口在地牢里要用的东西。
+function settingsFor(
+  scene: GameScene,
+  queries: typeof GameQueries,
+  input: typeof GameInput,
+  view: { reloadQuickslots: () => void; setFrozen: (on: boolean) => void },
+): SettingsGame {
+  return {
+    zoom: () => scene.zoom,
+    minZoom: () => scene.minZoom,
+    maxZoom: () => scene.maxZoom,
+    defaultZoom: () => scene.defaultZoom,
+    setZoom: (value) => {
+      scene.setZoom(value);
+    },
+    setBrightness: (on) => {
+      scene.setBrightness(on);
+    },
+    secondQuickslot: () => queries.quickslots().secondShown,
+    setSecondQuickslot: (shownNow) => {
+      input.showSecondQuickslot(shownNow);
+      view.reloadQuickslots();
+    },
+    setFrozen: view.setFrozen,
+  };
+}
+
 /** 接上逻辑的事件和提问，开一局新的，返回地牢场景的类和撤销的办法。 */
-function startDungeon({ images, launch, switchScene, exit, onError, ui }: DungeonOptions) {
+function startDungeon(options: DungeonOptions) {
+  const { images, launch, switchScene, exit, onError, ui } = options;
   let hud: HudState | null = null;
   let stopLog = () => {};
   const diagnostics = createDiagnostics(launch.kind, () => ({ halted, leaving }));
-  const { queries, input } = guardedLogic(diagnostics, onError);
+  const { queries, input: guarded } = guardedLogic(diagnostics, onError);
+  const { bridge, ui: input } = attachAgent(
+    guarded,
+    () => halted || frozen,
+    () => session,
+    leaveDungeon,
+    options,
+  );
   // 离开前这一层要先关掉，关掉以后不再存档，所以存档在前面。
-  const leaveDungeon = (to: DungeonExit): void => {
+  function leaveDungeon(to: DungeonExit): void {
     if (to.kind === 'menu') {
       input.saveBeforeQuit();
     }
     input.closeLevel();
     exit(to);
-  };
+  }
   const session = createSession<WindowContent>({
     queries,
     input,
@@ -159,13 +331,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     content: windowContent,
     wide: () => window.innerWidth > window.innerHeight,
   });
-  const keys = {
-    onSignal: (key: Key): void => {
-      if (!halted && !frozen) {
-        session.key(key);
-      }
-    },
-  };
+  const keys = keysFor(session, () => !halted && !frozen);
   let scene: GameScene | null = null;
   // 收到了要换层的 leave，记着最后一次的去向。
   let leaving: InterlevelMode = 'descend';
@@ -212,31 +378,22 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       super.create();
       diagnostics.depth = queries.hud().depth;
       playSceneMusic('game');
-      setSettingsGame({
-        zoom: () => this.zoom,
-        minZoom: () => this.minZoom,
-        maxZoom: () => this.maxZoom,
-        defaultZoom: () => this.defaultZoom,
-        setZoom: (value) => {
-          this.setZoom(value);
-        },
-        setBrightness: (on) => {
-          this.setBrightness(on);
-        },
-        secondQuickslot: () => queries.quickslots().secondShown,
-        setSecondQuickslot: (shown) => {
-          input.showSecondQuickslot(shown);
-          hud?.reloadQuickslots();
-        },
-        setFrozen: (on) => {
-          frozen = on;
-        },
-      });
+      setSettingsGame(
+        settingsFor(this, queries, input, {
+          reloadQuickslots: () => {
+            hud?.reloadQuickslots();
+          },
+          setFrozen: (on) => {
+            frozen = on;
+          },
+        }),
+      );
       ui.onEnter(queries.currentGame().heroClass);
       // 界面的像素和画面默认倍数下的一样大。
       applyUiScale(document.documentElement, this.defaultZoom, window.devicePixelRatio);
       applyDungeonFonts(this.defaultZoom);
       ui.onHud(hud);
+      bridge.enter();
     }
 
     override update(): void {
@@ -245,7 +402,9 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
         hud.frame(() => {
           super.update();
         });
+        bridge.frame();
       }
+      bridge.tick();
     }
   }
 
@@ -265,8 +424,12 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     });
   };
 
+  const WaitingScene = waitingScene(() => {
+    bridge.tick();
+  });
+
   // 下一帧开头建这个场景时关掉旧的一层，再开过场页。
-  class LeavingScene extends BlankScene {
+  class LeavingScene extends WaitingScene {
     constructor() {
       super();
       closeForTravel(GameInput);
@@ -276,7 +439,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     }
   }
 
-  setGameOutput({
+  const output: GameOutput = {
     notify: (event) => {
       diagnostics.record(event);
       scene?.handleEvent(event);
@@ -296,16 +459,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
           event.to === 'amulet'
             ? { kind: 'amulet', heroClass, noText: event.noText }
             : { kind: 'surface', heroClass, night, badge: null };
-        // notify 执行期间不能调用 GameInput。存档逻辑在发事件之前已经处理好了。
-        queueMicrotask(() => {
-          if (stopped) {
-            return;
-          }
-          // 徽章的事件要在关掉这一层以前发。
-          const left = to.kind === 'surface' ? { ...to, badge: surfaceBadge.reach(input) } : to;
-          input.closeLevel();
-          exit(left);
-        });
+        leaveUpward(to, () => stopped, input, surfaceBadge, exit);
       } else {
         leaving = event.to;
         switchScene(LeavingScene);
@@ -317,25 +471,12 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     withdraw: (question) => {
       session.withdraw(question);
     },
-  });
+  };
+  setGameOutput(tellAgent(output, bridge));
 
   // 换了语言只把界面上的字换掉。这一层、行动者和画面都不动：规则代码里的名字是用到时才按当前语言取的。
   const stopLanguage = onLanguageSwitched(() => {
-    useFontsForLanguage();
-    // 打开着的窗口里是旧语言拼好的字。规则代码正等着回答的窗口留着。
-    session.stack.closeAnswerless();
-    // 过场页盖着时不用管，新一层建好时界面件会重新做。
-    if (scene !== null && hud !== null && !halted) {
-      applyDungeonFonts(scene.defaultZoom);
-      hud.retranslate();
-      // 交一个新对象，界面件拆掉重建，里面固定的文字才会重新取。
-      ui.onHud({ ...hud });
-      // 先让界面件建出来，它们的动画才找得到。
-      flush();
-      finishAnimations();
-    }
-    // 放在换字体和重建界面件以后：行数要按新字体量。过场页盖着时也要重写。
-    retellLog();
+    retranslateDungeon(session, halted ? null : scene, hud, ui);
   });
 
   const stopUi = (): void => {
@@ -345,19 +486,21 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     stopLog();
     Keys.event.remove(keys);
     session.reset();
+    bridge.dispose();
   };
   // 窗口开着时它登记的监听者排在后面登记，先收到按键。
   Keys.event.add(keys);
   ui.onSession(session);
+  ui.onAgent?.(bridge.pause);
 
   return {
-    Scene: BlankScene,
+    Scene: WaitingScene,
     diagnostics,
     /** 场景循环建好以后调用：过场页盖上，开新局或读档。 */
     begin: (): void => {
       travel(launch.kind === 'new' ? 'descend' : 'continue', () => {
         wipeLog();
-        launchGame(launch);
+        launchGame(launch, bridge.failed);
       });
     },
     // 停住时按键在这里吃掉，打开着的窗口也收不到。
@@ -403,7 +546,9 @@ export function startGame({ canvas, images, launch, onError, ui }: GameOptions):
     createFonts(images.bitmap);
     useFontsForLanguage();
     let loop: SceneLoop | null = null;
+    let running: Game | null = null;
     const dungeon = startDungeon({
+      background: backgroundOf(() => running),
       images,
       launch,
       switchScene: (scene) => {
@@ -433,8 +578,9 @@ export function startGame({ canvas, images, launch, onError, ui }: GameOptions):
     undo.push(clearInput);
     undo.push(listenToPointers(canvas));
     undo.push(listenToKeys(window, dungeon.keyNow));
+    running = new Game(created);
     undo.push(
-      runGame(new Game(created), canvas, (error) => {
+      runGame(running, canvas, (error) => {
         dungeon.diagnostics.report('游戏帧', error);
         onError(error);
       }),

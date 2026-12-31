@@ -18,9 +18,9 @@
 
 **生命周期接线建议：**
 
-1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon:197-249)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update:71-80)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。建议给 [SceneLoop.draw](../../../src/render/scene-loop.ts#draw:97-105) 加一个通用的可选回调，只在 `endFrame()` 成功后通知界面。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon:322-339)也会再发 `onHud`，只刷新文案和版本，不重复注册。
-2. [事件与问题分发](../../../src/ui/game-view.ts#startDungeon:279-320)时只记录中断，不在 `notify`、`ask`、`withdraw` 回调里重入输入。见 `leave` 就先撤权，不等下一帧 `onTravel`；新层重新授权。`halted`、`frozen`、`stopped` 任一成立就不受理。弹窗和选格如何处理见下文。
-3. 把同步撤权和注销接进 [stopUi 所在的清理过程](../../../src/ui/game-view.ts#startDungeon:341-369)，在 `session.reset()` 前执行。另覆盖 [runGame 帧错误回调](../../../src/ui/game-view.ts#startGame:436-445)和 [pagehide](../../../src/platform/leave-page.ts#L17-L55)。只切标签时可能仅有[暂停帧循环的 visibilitychange](../../../src/platform/game-host.ts#L129-L145)，工具还需单独监听，变成 `hidden` 就同步调用 `stop()`。清理可重复执行，释放订阅和计时器，页面恢复后默认关闭。注册失败只关闭工具，游戏自身抛错仍走原有[报错路径](../../../src/ui/game-view.ts#guardedLogic)。
+1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update:71-80)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。建议给 [SceneLoop.draw](../../../src/render/scene-loop.ts#draw:97-105) 加一个通用的可选回调，只在 `endFrame()` 成功后通知界面。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon)也会再发 `onHud`，只刷新文案和版本，不重复注册。
+2. [事件与问题分发](../../../src/ui/game-view.ts#startDungeon)时只记录中断，不在 `notify`、`ask`、`withdraw` 回调里重入输入。见 `leave` 就先撤权，不等下一帧 `onTravel`；新层重新授权。`halted`、`frozen`、`stopped` 任一成立就不受理。弹窗和选格如何处理见下文。
+3. 把同步撤权和注销接进 [stopUi 所在的清理过程](../../../src/ui/game-view.ts#startDungeon)，在 `session.reset()` 前执行。另覆盖 [runGame 帧错误回调](../../../src/ui/game-view.ts#startGame)和 [pagehide](../../../src/platform/leave-page.ts#L17-L55)。只切标签时可能仅有[暂停帧循环的 visibilitychange](../../../src/platform/game-host.ts#L129-L145)，工具还需单独监听，变成 `hidden` 就同步调用 `stop()`。清理可重复执行，释放订阅和计时器，页面恢复后默认关闭。注册失败只关闭工具，游戏自身抛错仍走原有[报错路径](../../../src/ui/game-view.ts#guardedLogic)。
 
 ## 哪一套接口能给谁用？
 

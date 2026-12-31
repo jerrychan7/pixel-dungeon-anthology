@@ -8,6 +8,8 @@ import { music } from '../audio';
 import { DungeonHud, type WindowContent } from '../DungeonUi';
 import type { Session } from '../game-session';
 import { startGame, type Travel } from '../game-view';
+import { PauseButton } from '../agent/PauseButton';
+import type { PauseControl } from '../agent/bridge';
 import { t as agentText } from '../agent/i18n';
 import { isTrial } from '../trial';
 import '../agent/agent.css';
@@ -31,6 +33,22 @@ export function DungeonPage(props: {
   const [session, setSession] = createSignal<Session<WindowContent> | null>(null);
   const [hud, setHud] = createSignal<HudState | null>(null);
   const [travel, setTravel] = createSignal<Travel | null>(null);
+  const [pause, setPause] = createSignal<PauseControl | null>(null);
+  const [paused, setPaused] = createSignal(false);
+  const [pauseShown, setPauseShown] = createSignal(false);
+  // AI 动过游戏或者暂停着时才有。窗口开着时要在窗口里另画一份。
+  const pauseButton = () => (
+    <Show when={pauseShown() ? pause() : null} keyed>
+      {(control) => (
+        <PauseButton
+          paused={paused()}
+          onChange={(next) => {
+            control.set(next);
+          }}
+        />
+      )}
+    </Show>
+  );
   let host: HTMLDivElement | undefined;
 
   onSettled(() => {
@@ -46,6 +64,13 @@ export function DungeonPage(props: {
           props.onError(FAILURE.screen, error);
         },
         ui: {
+          onAgent: (control) => {
+            setPause(() => control);
+            control.subscribe((nextPaused, nextShown) => {
+              setPaused(nextPaused);
+              setPauseShown(nextShown);
+            });
+          },
           onSession: (next) => {
             setSession(() => next);
           },
@@ -84,10 +109,11 @@ export function DungeonPage(props: {
                 <DungeonHud session={current()} hud={state} sheetSize={props.images.lookup} />
               )}
             </Show>
-            <WindowHost stack={current().stack} />
+            <WindowHost stack={current().stack} overlay={pauseButton} />
           </>
         )}
       </Show>
+      {pauseButton()}
       <Show when={isTrial && hud() !== null}>
         <span class="pd-trial-marker">{agentText('Agent.trial')}</span>
       </Show>

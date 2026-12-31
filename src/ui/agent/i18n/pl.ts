@@ -4,5 +4,7 @@ import type { en } from './en';
 export default {
   Agent: {
     trial: 'Tymczasowa gra testowa · Bez zapisu',
+    pause: 'Wstrzymaj',
+    resume: 'Wznów',
   },
 } satisfies Translation<typeof en, 'pl'>;

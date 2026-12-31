@@ -12,7 +12,7 @@ import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import { t as pageText } from './pages/i18n';
 import type { JSX } from '@solidjs/web';
-import { createSignal, Errored, onSettled, Show } from 'solid-js';
+import { createSignal, Errored, flush, onSettled, Show } from 'solid-js';
 import { GAME_INFO } from '@content/game-info';
 import { GameInput } from '@logic/GameInput';
 import { requireCompression } from '@shared/encode-png';
@@ -51,6 +51,7 @@ import { fitPageScale } from './page-scale';
 import { createStartup, failed, type StartupState } from './startup';
 import { StartupPhase, Waiting } from './StartupPhase';
 import { isTrial } from './trial';
+import { agentHost } from './agent/host';
 import { t as agentText } from './agent/i18n';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
@@ -201,6 +202,37 @@ function isSlow(state: StartupState): boolean {
   return (state.phase === 'opening' || state.phase === 'loading') && state.slow === true;
 }
 
+// 规则代码能读存档了没有。
+let savesReady = false;
+
+// AI 从标题页起就能看页面、开新局和读档。
+function useAgent(
+  phase: () => StartupState['phase'],
+  page: () => Page,
+  launch: (next: Launch) => void,
+): void {
+  onSettled(() =>
+    agentHost.connect({
+      page: () => {
+        const now = phase();
+        if (now !== 'ready') {
+          return now === 'failed' || now === 'newer' ? 'other' : 'loading';
+        }
+        const { kind } = page();
+        return kind === 'title' || kind === 'start' || kind === 'dungeon' ? kind : 'other';
+      },
+      savesReady: () => savesReady,
+      challenges: () => settings.challenges(),
+      launch: (next) => {
+        // 刚离开地牢时先把旧的地牢页拆掉，新旧两页用同一块画布。
+        flush();
+        launch(next);
+        flush();
+      },
+    }),
+  );
+}
+
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   // 要提示的写存档错误，null 表示不用提示。
@@ -221,6 +253,7 @@ export default function App() {
       prepare: (saves) => {
         watchSaves(saves, setSaveError, () => setOutdated(true));
         prepareLogic(saves);
+        savesReady = true;
         setSaveFlush(() => saves.flush(), saves.unwritten);
       },
       loadImages: async (onProgress) => {
@@ -273,6 +306,8 @@ export default function App() {
       setNotice(to.notice ?? '');
     }
   };
+
+  useAgent(() => (newer() ? 'newer' : state().phase), page, launch);
 
   const startPage = () => {
     const current = page();

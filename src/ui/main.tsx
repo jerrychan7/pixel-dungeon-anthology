@@ -6,6 +6,7 @@
 import { render } from '@solidjs/web';
 import { watchPage } from '@platform/leave-page';
 import App from './App';
+import { watchAgentSettings } from './agent/host';
 import { appSettings } from './app-settings';
 import { startAudio } from './audio';
 import { listenToBackGesture } from './back-gesture';
@@ -38,8 +39,9 @@ watchDensity(window, () => {
 });
 
 const dispose = render(() => <App />, root);
+watchAgentSettings();
 if (isTrial) {
-  // 测试局没有打开普通存档，不会由它监听离场。离开就拆掉游戏，从后退缓存回来时
+  // 测试局没有打开普通存档，不会由它监听离场。离开就拆掉游戏和页面函数，从后退缓存回来时
   // 按启动时的测试局地址重新加载，不能因途中改过地址而打开普通存档。
   watchPage(window, {
     leave: dispose,

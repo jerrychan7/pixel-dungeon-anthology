@@ -10,7 +10,10 @@ vi.mock('./back-gesture', () => ({ listenToBackGesture }));
 // 别的步骤换成什么也不做：这里没有页面。
 vi.mock('@solidjs/web', async (original) => ({ ...(await original()), render }));
 vi.mock('./App', () => ({ default: () => null }));
-vi.mock('./app-settings', () => ({ appSettings: {} }));
+// 入口只问开关和暂停状态。
+vi.mock('./app-settings', () => ({
+  appSettings: { agent: () => true, agentPaused: () => false },
+}));
 vi.mock('./audio', () => ({ startAudio: () => {} }));
 vi.mock('./offline-session', () => ({ keepForOffline: () => {} }));
 vi.mock('./language-session', () => ({ startLanguage: () => null }));
@@ -22,7 +25,7 @@ test(
   '打开网页时接一次返回手势，并在画页面以前登记拦浏览器问话的监听',
   { timeout: 120_000 },
   async () => {
-    const window = { location: { search: '' } };
+    const window = { location: { search: '' }, addEventListener: () => {} };
     vi.stubGlobal('window', window);
     vi.stubGlobal('document', { querySelector: () => ({}) });
     await import('./main');

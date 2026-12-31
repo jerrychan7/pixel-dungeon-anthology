@@ -2,5 +2,7 @@
 export const en = {
   Agent: {
     trial: 'Temporary test game (not saved)',
+    pause: 'Pause AI',
+    resume: 'Resume AI',
   },
 } as const;

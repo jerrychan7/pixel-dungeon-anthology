@@ -11,3 +11,53 @@
   font: var(--text-caption);
   overflow-wrap: anywhere;
 }
+
+/* 「暂停 / 继续」按钮：状态栏下面靠开头那一侧，让开忙碌图标；另一侧是一列标签。 */
+.pd-pause {
+  position: fixed;
+  inset-block-start: calc(var(--px) * 43);
+  inset-inline-start: 3px;
+  max-inline-size: 45%;
+  min-block-size: 28px;
+  padding: 3px 8px;
+  border: 2px solid #867656;
+  color: var(--color-title);
+  background: #211e1a;
+  box-shadow: 0 1px 0 #000;
+  font: var(--text-caption);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pd-paused {
+  color: #fff;
+  background: #862f25;
+}
+.pd-pause:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 1px;
+}
+
+/* 开着模态窗口时，窗口外面的东西点不了，按钮另画一份在最上面的窗口里（见 WindowHost），外面那份藏起来。
+   位置不变。 */
+body:has(.pd-window[open]) .pd-pause:not(.pd-window > *) {
+  visibility: hidden;
+}
+
+/* 横屏时窗口两边有空，按钮碰不到窗口。竖屏的窄屏上背包一类窗口快有屏幕那么宽，窗口整个放到按钮下面的
+   地方居中。 */
+@media (orientation: portrait) {
+  .pd-window:has(> .pd-pause) {
+    inset-block-start: calc(var(--px) * 43 + 30px);
+    max-height: calc(100dvh - var(--px) * 43 - 30px - var(--tab-below, 0px));
+  }
+  .pd-window:has(> .pd-pause) > .pd-window-frame {
+    max-height: inherit;
+  }
+}
+
+/* 提示放到按钮下面，不盖住它。 */
+body:has(.pd-hud):has(.pd-pause) .bottom-notices {
+  top: calc(var(--px) * 43 + 36px);
+  max-height: calc(100dvh - var(--px) * 73 - 36px);
+}

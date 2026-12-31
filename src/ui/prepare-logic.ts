@@ -1,7 +1,9 @@
 // 打开存档以后、进游戏以前，让规则代码能用起来。
 
+import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Badges } from '@logic/Badges';
 import { DungeonSaves } from '@logic/DungeonSaves';
+import { GamesInProgress } from '@logic/GamesInProgress';
 import { connect } from '@logic/outside';
 import { registerAll, storedClasses } from '@logic/register-all';
 import { Bundle } from '@platform/Bundle';
@@ -45,4 +47,8 @@ export function prepareLogic(saves: SaveStorage): void {
   });
   DungeonSaves.version = PROJECT_VERSION;
   loadBadges(saves);
+  // 存档打开以前如果查过摘要，记下的是「没有存档」。
+  for (const heroClass of HeroClass.values) {
+    GamesInProgress.setUnknown(heroClass);
+  }
 }

@@ -18,6 +18,9 @@ const MUSIC = 'music';
 const SOUND_FX = 'soundfx';
 const BRIGHTNESS = 'brightness';
 const LANGUAGE = 'language';
+// 下面两项是本项目加的：让 AI 玩游戏的开关和暂停状态。
+const AGENT = 'agent';
+const AGENT_PAUSED = 'agent_paused';
 
 /** store 是 null 时只存在内存里。game 是游戏的编号：语言全站共用，其余每款游戏各存各的。 */
 export function createSettings(store: Store | null, game: string) {
@@ -93,6 +96,16 @@ export function createSettings(store: Store | null, game: string) {
     soundFx: (): boolean => flag(SOUND_FX, true),
     setSoundFx: (value: boolean): void => {
       put(SOUND_FX, String(value));
+    },
+    /** 让浏览器里的 AI 查看和操作游戏。默认开。 */
+    agent: (): boolean => flag(AGENT, true),
+    setAgent: (value: boolean): void => {
+      put(AGENT, String(value));
+    },
+    /** 玩家暂停了 AI 的操作。 */
+    agentPaused: (): boolean => flag(AGENT_PAUSED, false),
+    setAgentPaused: (value: boolean): void => {
+      put(AGENT_PAUSED, String(value));
     },
     /** 地牢的高亮模式。 */
     brightness: (): boolean => flag(BRIGHTNESS, false),

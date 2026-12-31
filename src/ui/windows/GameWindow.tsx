@@ -16,6 +16,8 @@ export function GameWindow(props: {
   width?: number | undefined;
   /** 点在外框外面 */
   onOutside: () => void;
+  /** 画在 <dialog> 里、外框外面。模态窗口开着时只有这里面的东西点得到。 */
+  overlay?: JSX.Element;
   children: JSX.Element;
 }) {
   let dialog: HTMLDialogElement | undefined;
@@ -24,6 +26,18 @@ export function GameWindow(props: {
   onSettled(() => {
     const element = dialog;
     element?.showModal();
+    // 窗口里没有能接焦点的东西时，浏览器会把焦点给 overlay 里的按钮，按回车就按下了它。改给窗口
+    // 本身，overlay 里的东西仍然能用 Tab 走到。
+    const active = document.activeElement;
+    if (
+      element !== undefined &&
+      element !== active &&
+      element.contains(active) &&
+      element.firstElementChild?.contains(active) !== true
+    ) {
+      element.tabIndex = -1;
+      element.focus();
+    }
     // close() 让浏览器把焦点还给打开窗口前的元素。
     return () => {
       element?.close();
@@ -60,6 +74,7 @@ export function GameWindow(props: {
       >
         {props.children}
       </div>
+      {props.overlay}
     </dialog>
   );
 }

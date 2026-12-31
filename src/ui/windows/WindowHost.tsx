@@ -8,7 +8,11 @@ import type { OpenWindow, WindowStack } from './window-stack';
 /** 窗口里的内容要再开窗口、或者要求别关时用。不在 WindowHost 里时是 null。 */
 export const HostStack = createContext<WindowStack<() => JSX.Element> | null>(null);
 
-export function WindowHost(props: { stack: WindowStack<() => JSX.Element> }) {
+export function WindowHost(props: {
+  stack: WindowStack<() => JSX.Element>;
+  /** 画在最上面那个窗口里的东西 */
+  overlay?: () => JSX.Element;
+}) {
   const [entries, setEntries] = createSignal<readonly OpenWindow<() => JSX.Element>[]>([]);
 
   onSettled(() => {
@@ -29,6 +33,7 @@ export function WindowHost(props: { stack: WindowStack<() => JSX.Element> }) {
             describedBy={entry.describedBy}
             frame={entry.frame}
             width={entry.width}
+            overlay={entries().at(-1) === entry ? props.overlay?.() : null}
             onOutside={() => {
               props.stack.back();
             }}

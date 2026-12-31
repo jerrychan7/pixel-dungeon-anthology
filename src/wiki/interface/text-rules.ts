@@ -245,7 +245,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/windows/WindowHost.tsx'],
-    digest: 'be8b273fc92f',
+    digest: 'fc0259f18f63',
     keys: ['how.tapOutside', 'how.clickOutside'],
   },
   {
