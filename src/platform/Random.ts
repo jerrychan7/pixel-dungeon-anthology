@@ -27,6 +27,17 @@ function checkIntegers(method: string, ...values: number[]): void {
   }
 }
 
+// mulberry32：同一个种子总是得到同一串大于等于 0、小于 1 的数。测试和测试局用它复现一局。
+export function seeded(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export class Random {
   private readonly next: () => number;
 

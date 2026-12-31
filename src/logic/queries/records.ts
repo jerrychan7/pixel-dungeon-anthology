@@ -2,10 +2,13 @@
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass)、[WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,PerksTab,MasteryTab)、[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create)。
 // 这里的查询第一次调用时可能读文件，读到的内容记在内存里，不影响规则。
 
+import { DungeonSaves } from '@logic/DungeonSaves';
+import { files } from '@logic/outside';
+import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { capitalizeShown } from '@shared/i18n';
 import { describeResult } from '@logic/result-cause';
 import type { HeroClass as HeroClassName } from '@logic/actors/hero/HeroClass';
-import type { GamesInProgressInfo } from '@logic/GamesInProgress';
+import { GamesInProgressInfo } from '@logic/GamesInProgress';
 import { Badge } from '@content/Badge';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
@@ -64,6 +67,23 @@ const SUBCLASSES = {
   ROGUE: ['FREERUNNER', 'ASSASSIN'],
   HUNTRESS: ['SNIPER', 'WARDEN'],
 } as const;
+
+// 新写的，见 [文件坏了](/docs/research/original/dungeon-and-badges.md#文件坏了)。没有文件时是假。
+export function isGameDamaged(cl: HeroClassName): boolean {
+  try {
+    const bundle = files.read(DungeonSaves.gameFile(cl));
+    if (bundle !== null) {
+      DungeonSaves.preview(new GamesInProgressInfo(), bundle);
+    }
+    return false;
+  } catch (error) {
+    // 漏登记是程序写错，文件本身可能是好的。
+    if (error instanceof NotRegisteredError) {
+      throw error;
+    }
+    return true;
+  }
+}
 
 export function isBadgeUnlocked(badge: Badge): boolean {
   Badges.loadGlobal();

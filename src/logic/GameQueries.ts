@@ -5,15 +5,20 @@ import type { Badge } from '@content/Badge';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { CharRef, ItemRef } from '@logic/GameEvent';
 import type { BagMode } from '@logic/questions';
+import { openQuestions } from './questions';
 import type { ItemDetails } from '@logic/queries/item-view';
 import { Blacksmith } from '@logic/actors/mobs/npcs/Blacksmith';
-import { itemOf } from '@logic/item-refs';
+import { Dungeon } from '@logic/Dungeon';
+import { itemOf, itemRef } from '@logic/item-refs';
 import { isSelectable } from '@logic/items/bag-mode';
 import * as cells from '@logic/queries/describe-cell';
 import * as huds from '@logic/queries/hud';
+import * as knowns from '@logic/queries/known';
 import { detailsOf } from '@logic/queries/item-view';
 import * as records from '@logic/queries/records';
 import * as windows from '@logic/queries/windows';
+import { hasOpenQuestion } from '@logic/questions';
+import { isAnimating } from '@logic/waits';
 
 // 每一项都写成方法，加载这个文件时不取别的文件里的东西。
 export const GameQueries = {
@@ -22,6 +27,35 @@ export const GameQueries = {
   },
   heroBuffs(): huds.BuffView[] {
     return huds.heroBuffs();
+  },
+  /** 有没有还没回答的问题 */
+  isAsking(): boolean {
+    return hasOpenQuestion();
+  },
+  /** 这个职业有游戏文件，但是读不出摘要；现在读不了文件时也是真 */
+  isGameDamaged(heroClass: HeroClass): boolean {
+    return records.isGameDamaged(heroClass);
+  },
+  /** 还有没有没放完的动画 */
+  isAnimating(): boolean {
+    return isAnimating();
+  },
+  // 玩家此刻能知道的东西，给 src/agent/ 用，见 queries/known.ts。
+  known(): knowns.Known {
+    return knowns.known();
+  },
+  charSeen(ref: CharRef): ReturnType<typeof knowns.charSeen> {
+    return knowns.charSeen(ref);
+  },
+  describeKnownCell(cell: number): knowns.KnownCellInfo {
+    return knowns.describeKnownCell(cell);
+  },
+  shotAt(cell: number): knowns.Shot {
+    return knowns.shotAt(cell);
+  },
+  // 编号已经失效时返回 null。
+  itemUse(ref: ItemRef): knowns.ItemUse | null {
+    return knowns.itemUse(ref);
   },
   // 看得见又相邻的敌人，次序和 visibleEnemies 一样。
   adjacentEnemies(): huds.EnemyView[] {
@@ -53,6 +87,8 @@ export const GameQueries = {
   journal(): windows.JournalEntry[] {
     return windows.journal();
   },
+  /** 还没回答的问题，按提出的先后。中途接上的一方用它补上错过的提问 */
+  openQuestions: () => openQuestions(),
   currentGame(): windows.CurrentGameView {
     return windows.currentGame();
   },
@@ -76,6 +112,16 @@ export const GameQueries = {
   itemDetails(ref: ItemRef): ItemDetails | null {
     const item = itemOf(ref);
     return item === null ? null : detailsOf(item);
+  },
+
+  // 这一堆有几个；编号已经失效时返回 0。
+  itemQuantity(ref: ItemRef): number {
+    return itemOf(ref)?.quantity() ?? 0;
+  },
+
+  // 身上所有物品的编号，含穿着的和包里的袋子里的
+  carriedItems(): ItemRef[] {
+    return [...Dungeon.hero.belongings].map(itemRef);
   },
 
   // 这件物品在选物品的窗口里能不能选；编号已经失效时返回 false。

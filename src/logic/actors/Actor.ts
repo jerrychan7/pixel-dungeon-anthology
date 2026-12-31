@@ -97,6 +97,11 @@ export abstract class Actor implements Bundlable {
     this.idValue = bundle.getInt(ID);
   }
 
+  // 本层从进来起过了多少回合。原版没有这个方法，新加的只读查询。
+  static elapsed(): number {
+    return Actor.now;
+  }
+
   static clear(): void {
     Actor.now = 0;
 

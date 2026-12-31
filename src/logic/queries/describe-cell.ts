@@ -90,7 +90,8 @@ function terrain(cell: number): CellView {
   };
 }
 
-function mobView(mob: Mob): CellView {
+// known.ts 也用。
+export function mobView(mob: Mob): Extract<CellView, { kind: 'mob' }> {
   return {
     kind: 'mob',
     look: mob.look(),
@@ -128,7 +129,8 @@ function containerTexts(heap: Heap): readonly [title: string, text: string] {
   }
 }
 
-function heapView(heap: Heap): CellView {
+// known.ts 也用。调用方要先排除隐藏的物品堆。
+export function heapView(heap: Heap): Extract<CellView, { kind: 'heap' | 'forSale' }> {
   if (heap.type !== HeapType.HEAP && heap.type !== HeapType.FOR_SALE) {
     const [title, text] = containerTexts(heap);
     return {

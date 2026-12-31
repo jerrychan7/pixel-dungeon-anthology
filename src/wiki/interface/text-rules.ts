@@ -78,7 +78,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/hud/Toolbar.tsx', 'ui/cell-selection.ts', 'logic/queries/describe-cell.ts'],
-    digest: '32cbf6ea9770',
+    digest: 'd383b9d3beab',
     keys: ['part.examine'],
   },
   {
@@ -153,7 +153,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/actors/mobs/AiState.ts', 'logic/queries/describe-cell.ts'],
-    digest: 'bb653e59bfb8',
+    digest: '189e7e84274c',
     keys: ['mark.noLost'],
   },
   {
@@ -405,7 +405,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/queries/describe-cell.ts', 'ui/info-windows.ts', 'ui/windows/WndInfoMob.tsx'],
-    digest: '07d348100978',
+    digest: '3cb371ba44f6',
     keys: ['examine.text'],
   },
   {
@@ -415,7 +415,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/queries/subject.ts', 'logic/queries/describe-cell.ts'],
-    digest: '6d7a181c6f2a',
+    digest: 'f6398e0b9268',
     keys: ['wikiLink.unknown'],
   },
   {

@@ -12,11 +12,14 @@ import { registerStored } from '@logic/testing/register-stored';
 import { resetLogic } from '@logic/testing/reset-logic';
 
 export class Play {
-  readonly view = new FakeView();
   // 已经看过等待编号的事件个数。
   private seen = 0;
 
-  constructor(seed = 1, hour = 12) {
+  constructor(
+    seed = 1,
+    hour = 12,
+    readonly view: FakeView = new FakeView(),
+  ) {
     resetLogic({ seed, output: this.view, hour });
     registerAll();
     registerStored(storedClasses());
@@ -38,14 +41,18 @@ export class Play {
     return waits;
   }
 
+  // 推进一帧：把上一帧要等的动画当场交还，再让行动者走。
+  frame(): void {
+    for (const wait of this.pending()) {
+      GameInput.finish(wait);
+    }
+    GameInput.process();
+  }
+
   // 推进到轮到玩家操作、要离开这一层，或者英雄死了为止。
   settle(): void {
     for (let frame = 0; frame < 10_000; frame += 1) {
-      const waits = this.pending();
-      for (const wait of waits) {
-        GameInput.finish(wait);
-      }
-      GameInput.process();
+      this.frame();
       if (this.view.events.length === this.seen) {
         if (isLeaving() || !Dungeon.hero.isAlive() || Dungeon.hero.ready) {
           return;

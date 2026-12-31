@@ -7,24 +7,13 @@ import type { GameOutput, SaveFiles } from '@logic/outside';
 import { connect } from '@logic/outside';
 import { resetAll } from '@logic/reset';
 import { Bundle } from '@platform/Bundle';
-import { Random } from '@platform/Random';
+import { Random, seeded } from '@platform/Random';
 
 export interface LogicSetup {
   readonly seed: number;
   readonly output: GameOutput;
   // 当地时间几点，决定是不是夜间。不写是中午 12 点。
   readonly hour?: number;
-}
-
-// mulberry32：同一个种子总是得到同一串大于等于 0、小于 1 的数。
-function seeded(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
-    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 class MemoryFiles implements SaveFiles {

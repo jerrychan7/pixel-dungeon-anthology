@@ -1,6 +1,14 @@
 import { beforeEach, expect, test } from 'vitest';
 import { resetAll } from './reset';
-import { clearWaits, finishWait, interruptMove, isMoving, waitFor, waitForMove } from './waits';
+import {
+  clearWaits,
+  finishWait,
+  interruptMove,
+  isAnimating,
+  isMoving,
+  waitFor,
+  waitForMove,
+} from './waits';
 
 let done: string[] = [];
 const log = (text: string) => () => {
@@ -94,4 +102,23 @@ test('中断以后不算在移动，以后交还旧编号不影响新的移动',
   waitForMove(1);
   finishWait(old);
   expect(isMoving(1)).toBe(true);
+});
+
+test('还有没交还的编号时算在放动画，清空以后不算', () => {
+  expect(isAnimating()).toBe(false);
+  const a = waitFor(log('a'));
+  expect(isAnimating()).toBe(true);
+  finishWait(a);
+  expect(isAnimating()).toBe(false);
+  waitFor(log('b'));
+  clearWaits();
+  expect(isAnimating()).toBe(false);
+});
+
+test('同一个角色的新移动顶掉旧的：只交还新的就算放完了', () => {
+  waitForMove(1);
+  const latest = waitForMove(1);
+  expect(isAnimating()).toBe(true);
+  finishWait(latest);
+  expect(isAnimating()).toBe(false);
 });

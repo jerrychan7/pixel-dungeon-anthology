@@ -24,8 +24,18 @@ export function waitFor(then: () => void): WaitId {
 // 移动不让回合停下，所以没有后续规则，只用来判断角色是不是还在移动。
 export function waitForMove(char: CharRef): WaitId {
   const wait = waitFor(() => {});
+  const previous = moves.get(char);
+  if (previous !== undefined) {
+    // 画面可能不再交还被新移动顶掉的编号。它的后续规则是空的，直接删掉。
+    waiting.delete(previous);
+  }
   moves.set(char, wait);
   return wait;
+}
+
+// 有没有还没放完的动画，也就是还有没有没交还的等待编号。
+export function isAnimating(): boolean {
+  return waiting.size > 0;
 }
 
 // 只看最近一次移动。被新的移动顶掉的旧编号交还时，不影响结果。

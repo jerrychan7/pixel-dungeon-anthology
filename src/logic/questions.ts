@@ -104,6 +104,16 @@ export function questionOf(id: QuestionId): Question | null {
   return open.get(id)?.question ?? null;
 }
 
+// 还没有回答的问题，按提出的先后。
+export function openQuestions(): Question[] {
+  return [...open.values()].map((entry) => entry.question);
+}
+
+// 有没有还没回答的问题。
+export function hasOpenQuestion(): boolean {
+  return open.size > 0;
+}
+
 // 收回一个问题，不执行它的后续规则。已经回答过的不做任何事。
 export function withdraw(question: QuestionId): void {
   if (open.delete(question)) {
