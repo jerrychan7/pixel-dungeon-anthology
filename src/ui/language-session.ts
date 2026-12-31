@@ -18,6 +18,7 @@ import {
   type Fetch,
 } from './load-language';
 import { waitForSaves } from './save-wait';
+import { reloadGamePage } from './trial';
 
 const request: Fetch = (url, init) => fetch(url, init);
 
@@ -221,7 +222,7 @@ export async function reloadPage(): Promise<void> {
   await waitForSaves().catch((error: unknown) => {
     console.error(error);
   });
-  window.location.reload();
+  reloadGamePage();
 }
 
 /** 语言的提示收起了（玩家关掉、进了地牢，或者换了语言）：还没回来的重试不要再换。 */

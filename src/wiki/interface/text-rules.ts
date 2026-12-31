@@ -118,7 +118,7 @@ export const textRules: readonly RuleGroup[] = [
       'ui/hud/Hud.tsx',
       'ui/BottomNotices.tsx',
     ],
-    digest: '490ee5e0dd14',
+    digest: '7c01cdca34a9',
     keys: ['part.banners'],
   },
   {

@@ -8,6 +8,9 @@ import { music } from '../audio';
 import { DungeonHud, type WindowContent } from '../DungeonUi';
 import type { Session } from '../game-session';
 import { startGame, type Travel } from '../game-view';
+import { t as agentText } from '../agent/i18n';
+import { isTrial } from '../trial';
+import '../agent/agent.css';
 import type { HudState } from '../hud/hud-state';
 import { WindowHost } from '../windows/WindowHost';
 import { InterlevelScene } from './InterlevelScene';
@@ -84,6 +87,9 @@ export function DungeonPage(props: {
             <WindowHost stack={current().stack} />
           </>
         )}
+      </Show>
+      <Show when={isTrial && hud() !== null}>
+        <span class="pd-trial-marker">{agentText('Agent.trial')}</span>
       </Show>
       <Show when={travel()} keyed>
         {(current) => (

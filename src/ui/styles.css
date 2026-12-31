@@ -47,6 +47,22 @@ body {
   min-height: 0;
 }
 
+/* 测试局的菜单页在底部写一行「临时测试局」。标题页本来就给提示留了地方；其余菜单也留出来，小屏上
+   不遮住选职业页的按钮。 */
+#app:has(.pd-trial-notice) .pd-page:not(.pd-title-page) {
+  bottom: var(--notices-height, 0px);
+}
+
+.pd-trial-notice {
+  margin: 0;
+  padding: calc(var(--px) * 2);
+  font: var(--text-caption);
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--color-title);
+  background: #211e1a;
+}
+
 /* 标题页给提示的地方是屏幕高减去标题图和四个入口（竖屏两行共 166 个原版像素，横屏一行 118），
    提示再长也不盖住、不推走图标；屏幕太矮时仍留 44 给提示，标题页自己滚动。 */
 body:has(.pd-title-page) .bottom-notices {

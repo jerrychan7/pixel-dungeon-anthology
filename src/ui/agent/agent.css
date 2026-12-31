@@ -1,0 +1,13 @@
+/* 让 AI 玩游戏时地牢里多出来的界面。 */
+
+/* 状态栏下面中间的一行字，说明这是不存档的测试局。不挡点击。 */
+.pd-trial-marker {
+  position: fixed;
+  inset-block-start: calc(var(--px) * 24);
+  inset-inline: calc(var(--px) * 36) calc(var(--px) * 22);
+  text-align: center;
+  pointer-events: none;
+  color: var(--color-title);
+  font: var(--text-caption);
+  overflow-wrap: anywhere;
+}

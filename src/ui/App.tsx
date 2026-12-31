@@ -20,6 +20,7 @@ import { AtlasImages } from '@platform/atlas-images';
 import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
 import { isOutOfSpace, SaveNewerError, type SaveStorage } from '@platform/SaveStorage';
+import { openTrialSaves } from '@platform/trial-saves';
 import { ImageStore } from '@render/textures/ImageStore';
 import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
@@ -49,6 +50,8 @@ import { prepareLogic } from './prepare-logic';
 import { fitPageScale } from './page-scale';
 import { createStartup, failed, type StartupState } from './startup';
 import { StartupPhase, Waiting } from './StartupPhase';
+import { isTrial } from './trial';
+import { t as agentText } from './agent/i18n';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
 
@@ -57,9 +60,16 @@ const assetUrlOf = (name: string) => deployUrl(`${ASSET_PATH}${name}`);
 const atlas = new AtlasImages(assetUrlOf, browserAtlas);
 provideAssets((name) => atlas.url(name));
 
+// 启动时图片载入失败后重试，存档沿用已经交给规则代码的那一份。
+let trialSaves: Promise<SaveStorage> | undefined;
+
 // 缺了切图要用的接口时不往下走，归到浏览器不支持。
 async function openSaves(): Promise<SaveStorage | null> {
   requireCompression();
+  if (isTrial) {
+    trialSaves ??= openTrialSaves();
+    return trialSaves;
+  }
   return openBrowserSaves(GAME_INFO.id);
 }
 
@@ -137,7 +147,14 @@ function watchSaves(
 
 /** 游戏页的标题带上游戏的名字，和首页分得清。 */
 function setTitle(): void {
-  document.title = `${pageText('TitleScene.name')} - ${t('App.pageTitle')}`;
+  const title = `${pageText('TitleScene.name')} - ${t('App.pageTitle')}`;
+  document.title = isTrial ? `${agentText('Agent.trial')} - ${title}` : title;
+}
+
+function trialLabel(state: StartupState, page: Page): string {
+  return isTrial && state.phase === 'ready' && page.kind !== 'dungeon'
+    ? agentText('Agent.trial')
+    : '';
 }
 
 // 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
@@ -386,6 +403,7 @@ export default function App() {
               {t('App.slow')}
             </p>
             <BottomNotices
+              trialLabel={trialLabel(state(), page())}
               notice={notice()}
               saveWarning={saveError() !== null}
               saveFull={isOutOfSpace(saveError())}

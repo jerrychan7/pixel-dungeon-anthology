@@ -5,7 +5,7 @@
 // pages/pages.css。提示的高度随语言、屏幕宽度和有没有界面字体变，所以要量，不能在样式里写一个数。
 // 每一条的样子见 widgets/Notice.tsx。
 
-import { onSettled } from 'solid-js';
+import { onSettled, Show } from 'solid-js';
 import { t } from './i18n';
 import { LanguageNotice } from './LanguageNotice';
 import { reloadPage } from './language-session';
@@ -13,6 +13,8 @@ import { Button } from './widgets/Button';
 import { Notice } from './widgets/Notice';
 
 export function BottomNotices(props: {
+  /** 标题和菜单页的测试局标识；进地牢后由地牢页自己显示。 */
+  trialLabel?: string;
   /** 离开地牢带回来的一句话，空字符串表示没有。 */
   notice: string;
   saveWarning: boolean;
@@ -76,6 +78,7 @@ export function BottomNotices(props: {
         waiting={languageWaits()}
         onClose={props.onCloseLanguage}
       />
+      <Show when={props.trialLabel}>{(label) => <p class="pd-trial-notice">{label()}</p>}</Show>
     </div>
   );
 }

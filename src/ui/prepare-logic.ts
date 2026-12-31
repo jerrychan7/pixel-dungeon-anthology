@@ -5,9 +5,10 @@ import { DungeonSaves } from '@logic/DungeonSaves';
 import { connect } from '@logic/outside';
 import { registerAll, storedClasses } from '@logic/register-all';
 import { Bundle } from '@platform/Bundle';
-import { Random } from '@platform/Random';
+import { Random, seeded } from '@platform/Random';
 import type { SaveStorage } from '@platform/SaveStorage';
 import { gameOutput } from './game-output';
+import { trialSeed } from './trial';
 
 // 和 Badges.ts 里的文件名一致。
 const BADGES_FILE = 'badges.dat';
@@ -37,7 +38,7 @@ export function prepareLogic(saves: SaveStorage): void {
     }
   }
   connect({
-    random: new Random(),
+    random: trialSeed === null ? new Random() : new Random(seeded(trialSeed)),
     clock: { now: () => Date.now(), hour: () => new Date().getHours() },
     files: saves,
     output: gameOutput,
