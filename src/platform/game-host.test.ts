@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { Game } from './Game';
-import { pauseRunningGames, runGame } from './game-host';
+import { advanceHidden, pauseRunningGames, runGame } from './game-host';
 import { processInput, queueKey } from './input-queue';
 import { Key, Keys } from './Keys';
 
@@ -65,7 +65,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function start(onError?: (error: unknown) => void): () => void {
+function start(onError?: (error: unknown) => void, made?: (game: Game) => void): () => void {
   const game = new Game({
     switchRequestedScene: () => {},
     update: () => {
@@ -84,6 +84,7 @@ function start(onError?: (error: unknown) => void): () => void {
     log.push('resume');
     resume();
   });
+  made?.(game);
   return runGame(game, canvas, onError);
 }
 
@@ -324,4 +325,21 @@ test('页面要离开时只让还在运行的游戏暂停；停掉的和出错�
   expect(runFrame).toThrow('坏了');
   pauseRunningGames();
   expect(paused).toBe(1);
+});
+
+test('从来没到过前台的页面也能推进，不画，画布大小直接量；停掉以后不能推进', () => {
+  page.visibilityState = 'hidden';
+  let game: Game | undefined;
+  const stop = start(undefined, (made) => {
+    game = made;
+  });
+  if (game === undefined) {
+    throw new Error('没有建出 Game');
+  }
+  expect(advanceHidden(game, 1 / 60)).toBe(true);
+  expect(log).toEqual(['update']);
+  expect(Game.elapsed).toBeCloseTo(1 / 60);
+  expect([Game.width, Game.height]).toEqual([780, 1688]);
+  stop();
+  expect(advanceHidden(game, 1 / 60)).toBe(false);
 });

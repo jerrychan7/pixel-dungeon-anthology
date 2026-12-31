@@ -6,6 +6,7 @@
 import { t as windowText } from '@ui/windows/i18n';
 import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';
+import { unlessBackground } from '../agent/background';
 import { music } from '../audio';
 import { WindowStack } from '../windows/window-stack';
 import { WindowHost } from '../windows/WindowHost';
@@ -61,17 +62,18 @@ export function InterlevelScene(props: {
       step();
     };
     void runInterlevel({
-      fadeIn: () => fade(0, 1),
-      painted: () => nextFrame().then(nextFrame),
+      fadeIn: () => unlessBackground(() => fade(0, 1)),
+      painted: () => unlessBackground(() => nextFrame().then(nextFrame)),
       run: () => {
         props.run();
       },
-      fadeOut: () => {
-        if (props.fadesMusic()) {
-          fadeMusicOut();
-        }
-        return fade(1, 0);
-      },
+      fadeOut: () =>
+        unlessBackground(() => {
+          if (props.fadesMusic()) {
+            fadeMusicOut();
+          }
+          return fade(1, 0);
+        }),
       cancelled: () => gone,
     }).then((result) => {
       if (result.kind === 'done') {

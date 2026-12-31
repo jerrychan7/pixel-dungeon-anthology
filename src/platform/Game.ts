@@ -54,6 +54,17 @@ export class Game {
     this.handlers.draw();
   }
 
+  /** 页面在后台、由 AI 推进时的一帧：和 onDrawFrame 一样，但不画，经过的秒数由调用方给。 */
+  onHiddenFrame(seconds: number): void {
+    if (Game.width === 0 || Game.height === 0) {
+      return;
+    }
+    SystemTime.tick();
+    this.handlers.switchRequestedScene();
+    Game.elapsed = Game.timeScale * seconds;
+    this.handlers.update();
+  }
+
   onSurfaceChanged(width: number, height: number): void {
     Game.width = width;
     Game.height = height;

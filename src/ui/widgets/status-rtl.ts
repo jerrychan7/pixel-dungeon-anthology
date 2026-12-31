@@ -4,6 +4,7 @@
 
 import { Assets } from '@content/Assets';
 import { assetUrl } from './assets';
+import { loadImage } from './load-image';
 
 /** status_pane.png 里不能反过来的三块：层数图标、钥匙图标、菜单按钮。 */
 const UPRIGHT = [
@@ -50,9 +51,7 @@ export function mirrorStatus(
 
 /** 生成底图，存进根元素的 --status-sheet-rtl。图片读不出来时拒绝。 */
 export async function installMirroredStatus(document: Document): Promise<void> {
-  const image = new Image();
-  image.src = assetUrl(Assets.STATUS);
-  await image.decode();
+  const image = await loadImage(assetUrl(Assets.STATUS));
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
