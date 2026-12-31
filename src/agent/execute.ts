@@ -15,6 +15,7 @@ import { numberedItem, respond } from './items';
 import { explain, sprung } from './messages';
 import type { Command } from './parse';
 import { RunSteps } from './run-steps';
+import { searchWalls } from './search-walls';
 export type { Events, ExecuteContext } from './situation';
 import {
   cellOf,
@@ -303,7 +304,7 @@ class Run extends RunSteps {
       case 'attack':
         return attack(this, command, command);
       case 'searchWalls':
-        return invalid('search walls is not supported');
+        return searchWalls(this, command);
       case 'new':
       case 'continue':
         return invalid('new and continue are not supported');
