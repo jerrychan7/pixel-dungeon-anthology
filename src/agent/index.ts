@@ -32,6 +32,7 @@ import type {
 } from './types';
 
 export { formatAct, formatLook } from './format';
+export { formatRun } from './run-text';
 
 export interface AgentOptions {
   /** rev 的起始值，不写时随机；测试用固定值 */

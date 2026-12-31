@@ -79,6 +79,9 @@ const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   // 这两个文件里只有拿来认系统的浏览器标识和出错信息里的方法名。
   'src/platform/browser-input.ts',
   'src/platform/Random.ts',
+  // 沙箱里执行的脚本源码，和给 AI 看、不给玩家看的出错说明。
+  'src/ui/agent/sandbox.ts',
+  'src/ui/agent/sandbox-worker.ts',
 ]);
 /** 这些属性名下面的字符串是给玩家看的。name 不算：事件里用它放标识。 */
 const TEXT_PROPERTIES = new Set(['title', 'prompt', 'text', 'label', 'desc', 'description']);
