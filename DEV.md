@@ -36,6 +36,8 @@ pnpm run check:subpath # 打包以后，查产物放在子目录下能不能用
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
 
+让 AI 在浏览器里玩或验证游戏见 [docs/operations/webmcp.md](docs/operations/webmcp.md)，在命令行里玩见 [docs/operations/play-cli.md](docs/operations/play-cli.md)。
+
 ### 从局域网的别的设备打开
 
 `pnpm dev` 和 `pnpm preview` 启动后，会在本机每个局域网 IPv4 地址（`10.*`、`172.16.*` 到 `172.31.*`、`192.168.*`）的同一端口接 `https` 连接，原样转给本机的服务，地址列表里的 `Network:` 行就是。本机仍然用 `http` 打开。

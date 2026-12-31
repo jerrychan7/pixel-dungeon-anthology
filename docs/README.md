@@ -16,10 +16,13 @@
 | [porting/manual.md](porting/manual.md) | 移植的手工补充：排除理由、数据表 diff 记录、交互与流程核对、行为验证说明 |
 | [operations/porting-a-unit.md](operations/porting-a-unit.md) | 移植一个单元的步骤：选单元、写并审调研文档、移植、写测试、对抗审核、汇报与提交 |
 | [operations/writing-wiki.md](operations/writing-wiki.md) | 写 wiki 的一个分类：改哪些文件、数怎样取、草稿怎样写、怎样运行和检查 |
+| [operations/play-cli.md](operations/play-cli.md) | 在命令行里玩游戏：`pnpm run play` 的用法、复现文件和退出码 |
+| [operations/webmcp.md](operations/webmcp.md) | 让 AI 玩游戏或验证游戏：四个工具和命令、停下条件、暂停和开关、对存档的影响、测试局、在 Chrome 里启用 |
 | [operations/releasing.md](operations/releasing.md) | 检查、发布和回退：分支规则，什么事件触发检查和部署，怎样打版本标签，GitHub 上要设置什么 |
 | [operations/translating.md](operations/translating.md) | 给一个游戏做多语言的步骤：盘点文字、术语表、移植时写词条、配译文、整合、字体、走查，和每一步容易错的地方 |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | 用什么写，界面怎么分 |
 | [architecture/boundaries.md](architecture/boundaries.md) | 架构骨架：分哪几部分、哪部分可以 import 哪部分、目录怎么分（只定到包） |
+| [architecture/agent.md](architecture/agent.md) | 让 AI 读局面和下命令的代码怎么分层、一次 `act` 怎样执行、谁负责停下、给什么不给什么、`run` 的隔离 |
 | [architecture/i18n.md](architecture/i18n.md) | 多语言怎么做：译文放在哪、键、参数、取词时机、存档、检查、译名、迁一个目录的步骤 |
 | [architecture/renderer.md](architecture/renderer.md) | 画图接口和它的实现：接口的约定、模块边界、换一种画法要做什么、WebGL2 怎样实现每种画面效果 |
 | [architecture/wiki.md](architecture/wiki.md) | 内置 wiki 的设计：页面清单、数值从代码里怎样取、怎样生成、测试、分工 |
@@ -75,7 +78,7 @@
 | [research/technical/remixed-plugins.md](research/technical/remixed-plugins.md) | Remixed 的插件系统：覆盖规则、脚本在哪些时机被调用、能访问什么、安全限制、接口稳不稳定 |
 | [research/technical/existing-wikis.md](research/technical/existing-wikis.md) | 现有的像素地牢 wiki 和四个同类游戏的 wiki 是什么样的，和我们逐类页面对照，建议、说法不同的地方和各站许可 |
 | [research/technical/seo-libraries.md](research/technical/seo-libraries.md) | 搜索引擎用的标签、结构化数据、站点地图、检查和预览图，哪些用第三方库、哪些自己写，试用结果；改用 SolidJS 组件以后怎样，Astro 这类框架值不值得换；谷歌、必应、Yandex、百度、Naver、Seznam 各有什么要求 |
-| [research/technical/webmcp.md](research/technical/webmcp.md) | 技术调研，提议未定：在地牢界面注册 WebMCP 工具，客户端怎样观察、行动和核实结果，怎样接管与验收 |
+| [research/technical/webmcp.md](research/technical/webmcp.md) | 技术调研：WebMCP 的几套浏览器接口、客户端怎样发现和调用工具、怎样发布 |
 | [licenses.md](licenses.md) | 发布物里别人的代码、素材、译文、字体和依赖各用什么许可，发布时要一起给出什么 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
 | [drafts/sharing-code.md](drafts/sharing-code.md) | 草稿，没有定：几个游戏怎样共用代码，讨论过的各种做法和问题、判断的标准、目录和步骤的倾向 |
